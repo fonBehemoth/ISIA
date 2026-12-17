@@ -32,7 +32,7 @@
     let i = 0, timer = null, visible = false;
     slides.forEach((_, n) => {
       const b = document.createElement('button');
-      b.setAttribute('role', 'tab'); b.setAttribute('aria-label', `Слайд ${n + 1}`); b.innerHTML = '<span></span>';
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-label', T('Слайд {n}', { n: n + 1 })); b.innerHTML = '<span></span>';
       b.addEventListener('click', () => go(n)); bars.append(b);
     });
     const dots = $$('button', bars);
@@ -120,16 +120,16 @@
         form.reset();
         if (success()) return;
         status.classList.add('ok');
-        status.textContent = 'Демо-версія сайту: заявки поки не надсилаються. Зателефонуйте нам або напишіть у Telegram.';
+        status.textContent = T('Демо-версія сайту: заявки поки не надсилаються. Зателефонуйте нам або напишіть у Telegram.');
         return;
       }
-      btn.disabled = true; status.textContent = 'Надсилаємо…';
+      btn.disabled = true; status.textContent = T('Надсилаємо…');
       try {
         const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
         if (!res.ok) throw new Error(res.status);
-        form.reset(); if (success()) return; status.classList.add('ok'); status.textContent = 'Дякуємо! Ми зв’яжемося з вами найближчим часом.';
+        form.reset(); if (success()) return; status.classList.add('ok'); status.textContent = T('Дякуємо! Ми зв’яжемося з вами найближчим часом.');
       } catch {
-        status.classList.add('err'); status.textContent = 'Не вдалося надіслати заявку. Зателефонуйте нам або напишіть у Telegram.';
+        status.classList.add('err'); status.textContent = T('Не вдалося надіслати заявку. Зателефонуйте нам або напишіть у Telegram.');
       } finally { btn.disabled = false; document.dispatchEvent(new Event('ferrada:sent')); }
     });
   });
@@ -147,7 +147,7 @@
           slot.className = 'ts-slot';
           const submit = $('button[type=submit]', form);
           (submit ? submit.parentElement === form ? submit : submit.parentElement : form).before(slot);
-          window.turnstile.render(slot, { sitekey: cfg.siteKey, action: form.matches('[data-partner]') ? 'partner' : 'enquiry', appearance: 'interaction-only', language: 'uk' });
+          window.turnstile.render(slot, { sitekey: cfg.siteKey, action: form.matches('[data-partner]') ? 'partner' : 'enquiry', appearance: 'interaction-only', language: window.LANG === 'uk' ? 'uk' : window.LANG });
         });
         const s = document.createElement('script');
         s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ferradaTurnstile';
@@ -174,8 +174,8 @@
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       const num = pretty(a.getAttribute('href').slice(4));
-      const done = () => show(`Номер ${num} скопійовано`);
-      (navigator.clipboard ? navigator.clipboard.writeText(num) : Promise.reject()).then(done, () => show(`Наш номер: ${num}`));
+      const done = () => show(T('Номер {num} скопійовано', { num }));
+      (navigator.clipboard ? navigator.clipboard.writeText(num) : Promise.reject()).then(done, () => show(T('Наш номер: {num}', { num })));
     });
   }
 

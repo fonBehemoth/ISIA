@@ -36,7 +36,7 @@
     const plan = tab === 'plan';
     $('[data-plan]', allph).hidden = !plan;
     $$('.allph__item', allph).forEach(it => { it.hidden = plan || (tab !== 'all' && it.dataset.tabkey !== tab); });
-    $('[data-allph-title]', allph).textContent = label || `Усі фото (${photos.length})`;
+    $('[data-allph-title]', allph).textContent = label || T('Усі фото ({n})', { n: photos.length });
     allph.showModal(); allph.scrollTop = 0; document.body.style.overflow = 'hidden';
   };
   $('[data-all-photos]')?.addEventListener('click', () => openAll());
@@ -72,8 +72,8 @@
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('is-on'), 2200);
   };
   const copy = async () => {
-    try { await navigator.clipboard.writeText(url); toast('Посилання скопійовано'); }
-    catch { toast('Не вдалося скопіювати посилання'); }
+    try { await navigator.clipboard.writeText(url); toast(T('Посилання скопійовано')); }
+    catch { toast(T('Не вдалося скопіювати посилання')); }
   };
   $$('[data-share]').forEach(root => {
     const btn = $('.share__btn', root), menu = $('.share__menu', root);
@@ -108,7 +108,7 @@
     tog.addEventListener('click', () => {
       const open = clamp.classList.toggle('is-open');
       tog.setAttribute('aria-expanded', open);
-      $('span', tog).textContent = open ? 'Згорнути' : 'Читати повністю';
+      $('span', tog).textContent = open ? T('Згорнути') : T('Читати повністю');
     });
     addEventListener('resize', fits); fits();
   }

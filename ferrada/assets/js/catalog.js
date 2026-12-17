@@ -20,19 +20,16 @@
   const empty = () => ({ loc: new Set(), type: new Set(), invest: new Set(), beds: 0, price: { cur: 'EUR', min: null, max: null }, extra: new Map() });
   let state = empty(), sort = 'new', shown = PAGE, page = 1;
 
-  const plural = (n, one, few, many) => {
-    const a = n % 10, b = n % 100;
-    return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
-  };
+  const plural = window.PLURAL;
   const objects = n => `${n} ${plural(n, 'об’єкт', 'об’єкти', 'об’єктів')}`;
-  const money = n => n >= 1e6 ? `${+(n / 1e6).toFixed(1)} млн` : n >= 1e3 ? `${+(n / 1e3).toFixed(0)} тис.` : String(n);
+  const money = n => n >= 1e6 ? T('{n} млн', { n: +(n / 1e6).toFixed(1) }) : n >= 1e3 ? T('{n} тис.', { n: +(n / 1e3).toFixed(0) }) : String(n);
   const num = v => { const n = parseInt(String(v).replace(/\D/g, ''), 10); return Number.isFinite(n) ? n : null; };
   const bedsLabel = b => `${BEDS[b]} ${plural(b, 'спальня', 'спальні', 'спалень')}`;
   const priceLabel = p => {
     const c = CUR[p.cur];
     if (p.min != null && p.max != null) return `${c}${money(p.min)} – ${money(p.max)}`;
-    if (p.max != null) return `до ${c}${money(p.max)}`;
-    if (p.min != null) return `від ${c}${money(p.min)}`;
+    if (p.max != null) return T('до {v}', { v: c + money(p.max) });
+    if (p.min != null) return T('від {v}', { v: c + money(p.min) });
     return '';
   };
 
@@ -81,9 +78,9 @@
     $$('input[name=invest]').forEach(i => { i.checked = state.invest.has(i.value); });
     $$('input[name=beds]').forEach(i => { i.checked = +i.value === state.beds; });
     setTrigger('price', priceLabel(state.price));
-    setTrigger('type', several(state.type, TYPE, 'Тип об’єкта'));
+    setTrigger('type', several(state.type, TYPE, T('Тип об’єкта')));
     setTrigger('beds', state.beds ? bedsLabel(state.beds) : '');
-    setTrigger('invest', several(state.invest, INVEST, 'Тип інвестицій'));
+    setTrigger('invest', several(state.invest, INVEST, T('Тип інвестицій')));
     $$('#loc-list li').forEach(li => li.setAttribute('aria-selected', state.loc.has(li.dataset.loc)));
     syncLocInput();
 
@@ -91,13 +88,13 @@
     box.replaceChildren(...t.map(([label, remove]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'ftag'; b.innerHTML = `<span></span>${X}`;
-      b.firstChild.textContent = label; b.setAttribute('aria-label', `Прибрати фільтр: ${label}`);
+      b.firstChild.textContent = label; b.setAttribute('aria-label', T('Прибрати фільтр: {v}', { v: label }));
       b.addEventListener('click', () => { remove(); update(); });
       return b;
     }));
     if (t.length) {
       const c = document.createElement('button');
-      c.type = 'button'; c.className = 'ftags__clear'; c.textContent = 'Очистити все';
+      c.type = 'button'; c.className = 'ftags__clear'; c.textContent = T('Очистити все');
       c.addEventListener('click', resetAll); box.append(c);
     }
     box.hidden = !t.length;
@@ -115,7 +112,7 @@
     const visible = mobile ? hit.slice(0, shown) : hit.slice((page - 1) * PAGE, page * PAGE);
     cards.forEach(c => { c.hidden = !visible.includes(c); });
     visible.forEach(c => grid.append(c));
-    $$('[data-found]').forEach(p => { p.textContent = `Знайдено ${objects(hit.length)}`; });
+    $$('[data-found]').forEach(p => { p.textContent = T('Знайдено {v}', { v: objects(hit.length) }); });
 
     const none = !hit.length;
     $('[data-empty]').hidden = !none; grid.hidden = none;
@@ -125,7 +122,7 @@
     pager(pages, none || mobile);
     const more = $('[data-more]');
     more.hidden = !mobile || none || shown >= hit.length;
-    $('[data-more-label]').textContent = `Показано ${Math.min(shown, hit.length)} з ${hit.length}`;
+    $('[data-more-label]').textContent = T('Показано {a} з {b}', { a: Math.min(shown, hit.length), b: hit.length });
   };
 
   const pager = (pages, hide) => {

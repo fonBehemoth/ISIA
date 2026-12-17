@@ -81,7 +81,7 @@
     };
     if (demo) { done(); return; }
     const btn = $('button[type=submit]', form);
-    btn.disabled = true; status.textContent = 'Надсилаємо…';
+    btn.disabled = true; status.textContent = T('Надсилаємо…');
     try {
       const data = new FormData(form), body = {};
       for (const [k, v] of data) body[k] = k in body ? [].concat(body[k], v) : v;
@@ -89,7 +89,7 @@
       if (!res.ok) throw new Error(res.status);
       status.textContent = ''; done();
     } catch {
-      status.classList.add('err'); status.textContent = 'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у Telegram.';
+      status.classList.add('err'); status.textContent = T('Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у Telegram.');
     } finally { btn.disabled = false; document.dispatchEvent(new Event('ferrada:sent')); }
   });
   paint();
