@@ -4,6 +4,7 @@
 (() => {
   const form = document.querySelector('[data-filters]');
   if (!form) return;
+  form.addEventListener('submit', e => e.preventDefault()); // filters apply live; Enter must not reload the page
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const grid = $('[data-grid]'), cards = $$('[data-obj]', grid);
