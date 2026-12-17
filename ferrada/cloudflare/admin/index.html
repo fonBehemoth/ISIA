@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Панель керування · Ferrada Group</title>
+<link rel="preload" href="/assets/fonts/commissioner-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer></script>
+</head>
+<body>
+<aside class="side">
+  <a class="side__logo" href="/" target="_blank" rel="noopener"><img src="/assets/icons/logo.svg" alt="Ferrada Group" width="117" height="48"></a>
+  <p class="side__label">Керування сайтом</p>
+  <nav class="side__nav" aria-label="Розділи панелі">
+    <a href="#objects" data-view="objects">Об’єкти</a>
+    <a href="#enquiries" data-view="enquiries">Заявки <span class="pill" data-count="enquiries" hidden></span></a>
+    <a href="#partners" data-view="partners">Анкети партнерів <span class="pill" data-count="partners" hidden></span></a>
+    <a href="#media" data-view="media">Медіатека</a>
+    <a href="#audit" data-view="audit">Журнал дій</a>
+  </nav>
+  <div class="side__foot">
+    <p id="identity"></p>
+    <p id="health"></p>
+    <a href="/cdn-cgi/access/logout">Вийти</a>
+  </div>
+</aside>
+<div class="work">
+  <header class="work__head">
+    <h1 id="view-title">Об’єкти</h1>
+    <div class="work__actions" id="view-actions"></div>
+  </header>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <main id="view" aria-busy="true"><p class="muted">Завантаження…</p></main>
+</div>
+<template id="t-object">
+  <form class="editor" novalidate>
+    <div class="editor__bar">
+      <a href="#objects" class="btn btn--ghost">← Усі об’єкти</a>
+      <div class="editor__right">
+        <label class="inline">Статус
+          <select name="status"><option value="draft">Чернетка</option><option value="published">Опубліковано</option><option value="hidden">Приховано</option></select>
+        </label>
+        <a class="btn btn--ghost" data-preview target="_blank" rel="noopener">Попередній перегляд</a>
+        <button class="btn btn--primary" type="submit">Зберегти</button>
+      </div>
+    </div>
+    <p class="meta" data-meta></p>
+
+    <fieldset><legend>Основне</legend>
+      <div class="grid2">
+        <label>Назва<input name="title" required maxlength="160"></label>
+        <label>Адреса сторінки (латиницею)<input name="slug" required maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*"><small>Сторінка буде /object/<b data-slug-preview></b></small></label>
+        <label>Країна<input name="country" maxlength="60" placeholder="Іспанія"></label>
+        <label>Місце<input name="place" maxlength="160" placeholder="Ельвірія-Кабопіно, Марбелья"></label>
+        <label>Тип об’єкта<select name="type" data-options="types"></select></label>
+        <label>Тип інвестицій<select name="invest" data-options="invest"></select></label>
+        <label>Мітка на фото<input name="badge" maxlength="60" placeholder="Перша лінія моря"></label>
+        <label>Підпис у картці каталогу<input name="cardSub" maxlength="120" placeholder="Іспанія · Марбелья"></label>
+      </div>
+      <div class="checks" data-checks="locs"><span class="checks__title">Локації для фільтра каталогу</span></div>
+    </fieldset>
+
+    <fieldset><legend>Ціна та параметри</legend>
+      <div class="grid4">
+        <label>Ціна, USD<input name="priceUsd" type="number" min="0" step="1"></label>
+        <label>Спальні<input name="bedrooms" type="number" min="0" max="100"></label>
+        <label>Ванні<input name="bathrooms" type="number" min="0" max="100"></label>
+        <label>Площа, м²<input name="area" type="number" min="0"></label>
+        <label>Ділянка, м²<input name="plot" type="number" min="0"></label>
+        <label>Поверхи<input name="floors" type="number" min="0" max="200"></label>
+        <label>Рік побудови<input name="year" type="number" min="0" max="2100"></label>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Фото</legend>
+      <p class="muted">Перше фото стає обкладинкою картки. Перетягуйте стрілками, щоб змінити порядок.</p>
+      <ul class="photos" data-photos></ul>
+      <div class="row">
+        <label class="btn btn--ghost upload">Завантажити фото<input type="file" accept="image/jpeg,image/png,image/webp" multiple data-upload="photos" hidden></label>
+        <button type="button" class="btn btn--ghost" data-pick="photos">З медіатеки</button>
+      </div>
+      <div class="grid2">
+        <div class="single" data-single="plan"><span class="single__title">План поверху</span></div>
+        <div class="single" data-single="mapImage"><span class="single__title">Карта району</span></div>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Опис</legend>
+      <label>Про об’єкт<textarea name="description" rows="8" maxlength="8000"></textarea><small>Порожній рядок починає новий абзац.</small></label>
+      <div class="checks" data-checks="features"><span class="checks__title">Особливості</span></div>
+    </fieldset>
+
+    <fieldset><legend>Район</legend>
+      <div class="grid2">
+        <label>Адреса<input name="address" maxlength="300"></label>
+        <label>Пошук у Google Maps<input name="mapsQuery" maxlength="200" placeholder="Jardines de las Golondrinas, Marbella"></label>
+        <label>Широта (для інтерактивної карти)<input name="lat" inputmode="decimal" placeholder="36.4917"></label>
+        <label>Довгота<input name="lng" inputmode="decimal" placeholder="-4.7628"></label>
+        <p class="hint">Координати: у Google Maps клацніть правою кнопкою на точці й скопіюйте перші два числа.</p>
+        <label>Мітка на карті<input name="mapBadge" maxlength="80"></label>
+      </div>
+      <label>Опис району<textarea name="areaText" rows="4" maxlength="3000"></textarea></label>
+      <div class="nearby" data-nearby></div>
+      <button type="button" class="btn btn--ghost" data-add-near>+ Місце поруч</button>
+    </fieldset>
+
+    <fieldset><legend>Консультант</legend>
+      <div class="grid2">
+        <label>Ім’я<input name="agent.name" maxlength="80"></label>
+        <label>Посада<input name="agent.role" maxlength="160"></label>
+      </div>
+      <div class="single" data-single="agent.photo"><span class="single__title">Фото консультанта</span></div>
+    </fieldset>
+
+    <fieldset><legend>Пошук і соцмережі</legend>
+      <label>Заголовок сторінки<input name="seoTitle" maxlength="160"><small>Якщо порожньо, береться назва.</small></label>
+      <label>Опис для Google<textarea name="seoDescription" rows="3" maxlength="300"></textarea></label>
+    </fieldset>
+
+    <fieldset class="tr"><legend>Переклади: англійська та російська</legend>
+      <p class="muted">Ціна, площа та інші числа спільні для всіх мов і не перекладаються. Машинний переклад зберігається як чернетка: на сайті мова з’являється лише після того, як ви її перевірите й поставите «Опубліковано».</p>
+      <p class="warn" data-deepl-off hidden>DeepL не підключено: кнопки перекладу запрацюють після додавання ключа DEEPL_API_KEY (див. README).</p>
+      <div class="row">
+        <button type="button" class="btn btn--ghost" data-translate-from="uk">Перекласти з української → EN, RU</button>
+        <button type="button" class="btn btn--ghost" data-translate-from="ru">Перекласти з російської → UA, EN</button>
+      </div>
+      <div class="tr__tabs" role="tablist">
+        <button type="button" role="tab" data-lang-tab="en" aria-selected="true">EN</button>
+        <button type="button" role="tab" data-lang-tab="ru" aria-selected="false">RU</button>
+      </div>
+      <div data-lang-panel="en"></div>
+      <div data-lang-panel="ru" hidden></div>
+    </fieldset>
+  </form>
+</template>
+<dialog id="picker" class="picker">
+  <form method="dialog">
+    <header><h2>Медіатека</h2><button value="cancel" class="btn btn--ghost">Закрити</button></header>
+    <div class="media-grid" data-picker-grid></div>
+  </form>
+</dialog>
+</body>
+</html>

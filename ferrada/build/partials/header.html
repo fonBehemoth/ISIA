@@ -1,0 +1,28 @@
+<a class="skip" href="#main">Перейти до змісту</a>
+
+<header class="header" id="top">
+  <div class="header__inner">
+    <a class="header__logo" href="index.html" aria-label="Ferrada Group — на головну"><img src="assets/icons/logo.svg" alt="Ferrada Group" width="170" height="48"></a>
+    <nav class="nav" id="nav" aria-label="Головне меню">
+      <a href="about.html" data-nav="about">Про компанію</a>
+      <a href="catalog.html" data-nav="catalog">Нерухомість</a>
+      <a href="business.html" data-nav="business">Продаж бізнесу</a>
+      <a href="index.html#situations">Кейси</a>
+      <a href="blog.html" data-nav="blog">Блог</a>
+      <a href="#contacts" data-contact>Контакти</a>
+    </nav>
+    <div class="header__actions">
+      <div class="lang">
+        <button class="lang__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">{{lang_label}} <img src="assets/icons/caret-down.svg" alt="" width="16" height="16"></button>
+        <div class="lang__menu" id="lang-menu" hidden>
+          <a href="{{href_uk}}" lang="uk" hreflang="uk"{{cur_uk}}>UA</a>
+          <a href="{{href_en}}" lang="en" hreflang="en"{{cur_en}}>EN</a>
+          <a href="{{href_ru}}" lang="ru" hreflang="ru"{{cur_ru}}>RU</a>
+        </div>
+      </div>
+      <a class="btn btn--filled" href="index.html#contact"><span class="cta-long">Безкоштовна консультація</span><span class="cta-short">Консультація</span></a>
+      <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </div>
+</header>
+

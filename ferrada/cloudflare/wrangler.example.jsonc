@@ -1,0 +1,23 @@
+// Copy to wrangler.jsonc and fill in the REPLACE values (wrangler.jsonc is not committed).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ferrada-site",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "REPLACE_WITH_DOMAIN", "custom_domain": true }],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
+  "d1_databases": [{ "binding": "DB", "database_name": "ferrada", "database_id": "REPLACE_WITH_DATABASE_ID", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "ferrada-media" }],
+  "observability": { "enabled": true },
+  "vars": {
+    "SITE_ORIGIN": "https://REPLACE_WITH_DOMAIN",
+    "ACCESS_TEAM_DOMAIN": "REPLACE.cloudflareaccess.com",
+    "ACCESS_AUD": "REPLACE_WITH_ACCESS_APPLICATION_AUD",
+    "ADMIN_EMAILS": "REPLACE_WITH_ADMIN_EMAILS",
+    "TURNSTILE_SITE_KEY": "REPLACE_WITH_SITE_KEY"
+  }
+  // Secrets (wrangler secret put NAME), never in this file:
+  //   TURNSTILE_SECRET, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, IP_SALT, DEEPL_API_KEY
+}
