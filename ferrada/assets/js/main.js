@@ -55,11 +55,7 @@
     const schedule = () => root.classList.toggle('offscreen', !visible);
     $('[data-prev]', root).addEventListener('click', () => go(i - 1));
     $('[data-next]', root).addEventListener('click', () => go(i + 1));
-    ['mouseenter', 'focusin'].forEach(ev => root.addEventListener(ev, () => root.classList.add('paused')));
-    root.addEventListener('mouseleave', () => { if (!root.contains(document.activeElement)) root.classList.remove('paused'); });
-    root.addEventListener('focusout', e => { if (!root.contains(e.relatedTarget) && !root.matches(':hover')) root.classList.remove('paused'); });
-    // A click on an arrow leaves focus on it; drop that focus when the pointer leaves, so autoplay resumes.
-    root.addEventListener('mouseleave', () => { if (root.contains(document.activeElement) && !document.activeElement.matches(':focus-visible')) { document.activeElement.blur(); root.classList.remove('paused'); } });
+    // The slider keeps playing at all times (no pause on hover or focus).
     // swipe
     let x0 = null;
     root.addEventListener('pointerdown', e => { x0 = e.clientX; });

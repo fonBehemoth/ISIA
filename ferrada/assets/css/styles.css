@@ -309,7 +309,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .js .reveal-line>span{display:block;transform:translateY(105%);will-change:transform}
 .js .is-in .reveal-line>span,.js .reveal-line.is-in>span{transform:none;transition:transform .7s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
 .js [data-reveal=image]{clip-path:inset(0 100% 0 0);transition:clip-path .55s var(--ease)}
-.js [data-reveal=image] img{transform:scale(1.12);transition:transform .9s var(--ease)}
+.js [data-reveal=image] img{transform:scale(1.12);transition:transform .9s var(--ease),scale 1.2s cubic-bezier(.22,.61,.36,1)}
 .js [data-reveal=image].is-in{clip-path:inset(0 0 0 0)}
 .js [data-reveal=image].is-in img{transform:none}
 .js [data-reveal=image].is-done{clip-path:none;transition:none}
