@@ -31,6 +31,8 @@
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('is-in'); e.target.dataset.done = 1; io.unobserve(e.target);
+    // Drop the clip-path once the reveal is over: a leftover clip makes Firefox shake the hover zoom.
+    if (e.target.matches('[data-reveal=image]')) setTimeout(() => e.target.classList.add('is-done'), 1000);
     if (e.target.matches('[data-count]')) countUp(e.target);
   }), { rootMargin: '0px 0px -6% 0px', threshold: 0 });
 

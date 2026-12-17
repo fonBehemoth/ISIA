@@ -301,6 +301,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .js [data-reveal=image] img{transform:scale(1.12);transition:transform .9s var(--ease)}
 .js [data-reveal=image].is-in{clip-path:inset(0 0 0 0)}
 .js [data-reveal=image].is-in img{transform:none}
+.js [data-reveal=image].is-done{clip-path:none;transition:none}
 .js [data-reveal=rise]{opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
 .js [data-reveal=rise].is-in{opacity:1;transform:none}
 .js .road__line{transform:scaleY(0);transition:transform 2.4s var(--ease)}
