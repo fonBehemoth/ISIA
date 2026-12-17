@@ -255,6 +255,10 @@ ul{margin:0;padding:0;list-style:none}
 .card__photo .badge{position:absolute;left:16px;top:16px}
 .card__body{border-left:1px solid var(--border);padding-left:12px;display:flex;flex-direction:column;gap:12px}
 .card__body .sub{font-size:18px;line-height:28px;color:var(--text-secondary)}
+/* Cards in one row line up: the title always takes two lines (longer ones get an ellipsis), the link sits at the bottom. */
+.card__body{flex:1}
+.card__body .h4{min-height:2.5em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.card__body .link-arrow{margin-top:auto}
 .cards-empty{padding:40px 0;color:var(--text-secondary)}
 
 /* Contact */
