@@ -412,9 +412,10 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .menu-open .nav{display:flex;position:fixed;inset:73px 0 0;flex-direction:column;gap:0;background:var(--bg-page);padding:24px var(--section-x);z-index:49}
   .menu-open .nav a{font-size:24px;line-height:32px;padding:16px 0;border-bottom:1px solid var(--divider)}
   .menu-open .nav a::after{display:none}
-  .pslider{flex-direction:column;padding-right:0;gap:32px}
-  .pslider__text{height:auto;padding-right:var(--section-x)}
+  .pslider{flex-direction:column;padding-right:var(--section-x);gap:32px}
+  .pslider__text{height:auto}
   .pslider__main{width:100%}
+  .pslider__media{border-radius:var(--r-lg)}
   .section-head{flex-direction:column;align-items:flex-start;gap:24px}
   .biz .section-head__title,.founder .section-head__aside{width:100%}
   .biz__aside{align-items:flex-start;max-width:none}
@@ -444,7 +445,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .scenario__icon{width:40px;height:40px;flex:none}
   .scenario p{font-size:16px;line-height:24px}
   .hero__buttons .btn{width:100%}
-  .pslider__media{height:360px;border-radius:var(--r-lg) 0 0 var(--r-lg)}
+  .pslider__media{height:360px;border-radius:var(--r-lg)}
   .caption{left:16px;bottom:16px;padding:14px 18px}
   .caption__name{font-size:20px;line-height:26px}
   .situation__head{padding:28px 16px;gap:16px}
