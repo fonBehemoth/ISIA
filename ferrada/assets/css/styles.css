@@ -74,7 +74,10 @@ ul{margin:0;padding:0;list-style:none}
 .header__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px clamp(20px,5.42vw,104px)}
 .header__logo img{width:170px;height:48px}
 .nav{display:flex;gap:clamp(20px,1.875vw,36px)}
-.nav a{position:relative;padding:10px 0 8px;font-size:18px;line-height:28px}
+.nav a{position:relative;padding:10px 0 8px;font-size:18px;line-height:28px;white-space:nowrap}
+.cta-short{display:none}
+/* Laptops (125% Windows scaling ≈ 1400–1530 px): the UA/RU menu and the button don't fit at 18px, so the header goes compact. */
+@media (max-width:1520px){.header__inner{gap:16px}.nav{gap:clamp(14px,1.5vw,24px)}.nav a,.lang__trigger{font-size:16px}.header__actions{gap:8px}.header__actions .btn{padding:0 18px;font-size:16px}.cta-long{display:none}.cta-short{display:inline}}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--text-primary);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
 .nav a[aria-current=page],.nav a[aria-current=true]{color:var(--gold)}
