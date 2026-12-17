@@ -649,6 +649,9 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .fsort__btn [data-sort-label]{color:var(--primary);display:inline-block}
   .fsort__btn [data-sort-label]::first-letter{text-transform:uppercase}
   .fbar__d{display:none}.fbar__m{display:inline}
+  .fmeta{position:static}
+  .filters{display:flex;flex-direction:column;gap:8px}
+  .fbar{justify-content:flex-start}
   .catalog__grid.cards{display:flex;flex-direction:column;overflow:visible;margin:24px 0 0;padding:0;gap:40px}
   .catalog__grid .card{width:auto}
   .catalog__grid .card__photo{aspect-ratio:328/246}
