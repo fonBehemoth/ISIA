@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-demo>
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ferrada Group — нерухомість, яка відповідає вашим цілям</title>
 <meta name="description" content="Ferrada Group: підбір нерухомості для життя та інвестицій в ОАЕ, Франції, Україні та інших країнах. Безкоштовна консультація.">
+<meta name="robots" content="noindex, nofollow">
+
 <meta name="theme-color" content="#18484c">
 <link rel="preload" href="assets/fonts/commissioner-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
@@ -16,25 +17,25 @@
 
 <header class="header" id="top">
   <div class="header__inner">
-    <a class="header__logo" href="/" aria-label="Ferrada Group — на головну"><img src="assets/icons/logo.svg" alt="Ferrada Group" width="117" height="48"></a>
+    <a class="header__logo" href="index.html" aria-label="Ferrada Group — на головну"><img src="assets/icons/logo.svg" alt="Ferrada Group" width="117" height="48"></a>
     <nav class="nav" id="nav" aria-label="Головне меню">
-      <a href="about.html">Про компанію</a>
-      <a href="catalog.html">Нерухомість</a>
-      <a href="business.html">Продаж бізнесу</a>
-      <a href="#situations">Кейси</a>
-      <a href="#news">Блог</a>
-      <a href="contacts.html">Контакти</a>
+      <a href="about.html" data-nav="about">Про компанію</a>
+      <a href="catalog.html" data-nav="catalog">Нерухомість</a>
+      <a href="business.html" data-nav="business">Продаж бізнесу</a>
+      <a href="index.html#situations">Кейси</a>
+      <a href="index.html#news">Блог</a>
+      <a href="#contacts" data-contact>Контакти</a>
     </nav>
     <div class="header__actions">
       <div class="lang">
         <button class="lang__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">UA <img src="assets/icons/caret-down.svg" alt="" width="16" height="16"></button>
         <div class="lang__menu" id="lang-menu" hidden>
-          <a href="/" lang="uk" aria-current="true">UA</a>
-          <a href="/en/" lang="en">EN</a>
-          <a href="/ru/" lang="ru">RU</a>
+          <a href="index.html" lang="uk" aria-current="true">UA</a>
+          <span lang="en" aria-disabled="true" title="Незабаром">EN</span>
+          <span lang="ru" aria-disabled="true" title="Незабаром">RU</span>
         </div>
       </div>
-      <a class="btn btn--filled" href="#contact">Безкоштовна консультація</a>
+      <a class="btn btn--filled" href="index.html#contact">Безкоштовна консультація</a>
       <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span></button>
     </div>
   </div>
@@ -306,7 +307,7 @@
         <a href="https://wa.me/380674075959" target="_blank" rel="noopener"><span class="m-lead"><img src="assets/icons/whatsapp.svg" alt="" width="24" height="24"><span>WhatsApp</span></span><span class="m-val"><span>+380 67 407 59 59</span><img src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></span></a>
       </div>
     </div>
-    <form class="form-card" id="lead-form" action="/api/enquiries" method="post" novalidate>
+    <form class="form-card" id="lead-form" data-lead action="/api/enquiries" method="post" novalidate>
       <h3 class="h2">Безкоштовна консультація</h3>
       <div class="field"><label for="f-name">Ім’я</label><input id="f-name" name="name" autocomplete="name" placeholder="Як до вас звертатися" required maxlength="80"><span class="hint" hidden>Вкажіть, як до вас звертатися</span></div>
       <div class="field"><label for="f-phone">Номер телефону</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380 (XX) XXX XX XX" required maxlength="24"><span class="hint" hidden>Наприклад: +380 (67) 123 45 67</span></div>
@@ -357,8 +358,8 @@
         <img src="assets/icons/logo.svg" alt="Ferrada Group" width="117" height="48">
         <p>Міжнародна агенція нерухомості та інвестицій. Підбір об’єктів, юридичний супровід угод і управління нерухомістю в ОАЕ, Європі та Україні.</p>
       </div>
-      <nav class="footer__col" aria-label="Компанія"><h3>Компанія</h3><a href="about.html">Про компанію</a><a href="about.html#services">Послуги</a><a href="about.html#cases">Кейси</a><a href="#news">Блог</a><a href="contacts.html">Контакти</a></nav>
-      <nav class="footer__col" aria-label="Напрямки"><h3>Напрямки</h3><a href="catalog.html">Нерухомість</a><a href="business.html">Продаж бізнесу</a></nav>
+      <nav class="footer__col" aria-label="Компанія"><h3>Компанія</h3><a href="about.html">Про компанію</a><a href="about.html#directions">Послуги</a><a href="index.html#situations">Кейси</a><a href="index.html#news">Блог</a><a href="#contacts" data-contact>Контакти</a></nav>
+      <nav class="footer__col" aria-label="Напрямки"><h3>Напрямки</h3><a href="catalog.html">Нерухомість</a><a href="catalog.html">Інвестиції</a><a href="business.html">Продаж бізнесу</a><a href="partner.html">Стати партнером</a></nav>
       <div class="footer__col footer__col--contacts"><h3>Контакти</h3><a href="tel:+380674075959">+380 67 407 59 59</a><a href="https://t.me/SvitlanaShvydka" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/380674075959" target="_blank" rel="noopener">WhatsApp</a><a href="viber://chat?number=%2B380674075959">Viber</a></div>
     </div>
     <div class="footer__secondary">
@@ -367,11 +368,25 @@
     </div>
     <div class="footer__legal">
       <p>© Ferrada Group <span data-year>2026</span></p>
-      <a href="privacy.html">Політика конфіденційності</a>
+      <a href="#" aria-disabled="true">Політика конфіденційності</a>
       <span class="footer__lang">UA</span>
     </div>
   </div>
 </footer>
+
+
+<dialog class="contact-dialog" id="contacts" aria-labelledby="contacts-title">
+  <div class="contact-dialog__head">
+    <h2 class="h3" id="contacts-title">Зв’язатися з нами</h2>
+    <button class="contact-dialog__close" type="button" aria-label="Закрити" data-close><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="messengers messengers--light">
+    <a href="tel:+41765187478"><span class="m-lead"><img src="assets/icons/phone.svg" alt="" width="24" height="24"><span>Телефон (Швейцарія)</span></span><span class="m-val"><span>+41 76 518 74 78</span><img src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></span></a>
+    <a href="tel:+380674075959"><span class="m-lead"><img src="assets/icons/phone.svg" alt="" width="24" height="24"><span>Телефон (Україна)</span></span><span class="m-val"><span>+380 67 407 59 59</span><img src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></span></a>
+    <a href="https://t.me/SvitlanaShvydka" target="_blank" rel="noopener"><span class="m-lead"><img src="assets/icons/telegram.svg" alt="" width="24" height="24"><span>Telegram</span></span><span class="m-val"><span>@SvitlanaShvydka</span><img src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></span></a>
+    <a href="https://wa.me/380674075959" target="_blank" rel="noopener"><span class="m-lead"><img src="assets/icons/whatsapp.svg" alt="" width="24" height="24"><span>WhatsApp</span></span><span class="m-val"><span>+380 67 407 59 59</span><img src="assets/icons/arrow-up-right.svg" alt="" width="20" height="20"></span></a>
+  </div>
+</dialog>
 
 <div class="float-contact" data-float>
   <ul class="float-contact__list" id="float-list" aria-label="Способи зв’язку">
@@ -383,7 +398,9 @@
   <button class="float-contact__toggle" type="button" aria-expanded="false" aria-controls="float-list" aria-label="Зв’язатися з нами"><span><img src="assets/icons/fl-main-phone.svg" alt="" width="20" height="20"></span></button>
 </div>
 
+
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/motion.js" defer></script>
 </body>
 </html>
+

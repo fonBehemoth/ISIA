@@ -94,34 +94,71 @@
     fit(); addEventListener('resize', fit);
   });
 
-  // Lead form: client-side checks, honeypot, POST to the backend.
-  const form = $('#lead-form');
-  if (form) {
+  // Lead forms: client-side checks, honeypot, POST to the backend.
+  // Preview builds set <html data-demo>: nothing is sent anywhere, the visitor sees a demo notice.
+  const demo = document.documentElement.hasAttribute('data-demo');
+  $$('form[data-lead]').forEach(form => {
     const status = $('.form-status', form);
+    // data-success="#dialog-id": show that dialog instead of the inline message (the demo note inside shows on previews)
+    const success = () => {
+      const d = form.dataset.success && $(form.dataset.success);
+      if (!d?.showModal) return false;
+      $$('[data-demo-note]', d).forEach(n => { n.hidden = !demo; });
+      status.textContent = ''; d.showModal(); return true;
+    };
     const check = input => {
-      const f = input.closest('.field'), hint = $('.hint', f);
-      let ok = input.value.trim().length > 1;
+      const f = input.closest('.field'), hint = f && $('.hint', f);
+      let ok = input.type === 'checkbox' ? input.checked : input.value.trim().length > 1;
       if (input.type === 'tel') ok = /^\+?[\d\s()\-]{9,20}$/.test(input.value.trim());
-      f.classList.toggle('is-error', !ok); hint.hidden = ok; input.setAttribute('aria-invalid', !ok);
+      if (input.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+      if (f) f.classList.toggle('is-error', !ok);
+      if (hint) hint.hidden = ok;
+      input.setAttribute('aria-invalid', !ok);
       return ok;
     };
-    $$('input[required]', form).forEach(i => i.addEventListener('blur', () => i.value && check(i)));
+    $$('[required]', form).forEach(i => i.addEventListener('blur', () => i.value && check(i)));
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      const ok = $$('input[required]', form).map(check).every(Boolean);
-      if (!ok) { $('.is-error input', form)?.focus(); return; }
+      const ok = $$('[required]', form).map(check).every(Boolean);
+      if (!ok) { $('[aria-invalid=true]', form)?.focus(); return; }
       const btn = $('button[type=submit]', form);
-      btn.disabled = true; status.className = 'form-status'; status.textContent = 'Надсилаємо…';
+      status.className = 'form-status';
+      if (demo) {
+        form.reset();
+        if (success()) return;
+        status.classList.add('ok');
+        status.textContent = 'Демо-версія сайту: заявки поки не надсилаються. Зателефонуйте нам або напишіть у Telegram.';
+        return;
+      }
+      btn.disabled = true; status.textContent = 'Надсилаємо…';
       try {
-        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
         if (!res.ok) throw new Error(res.status);
-        form.reset(); status.classList.add('ok'); status.textContent = 'Дякуємо! Ми зв’яжемося з вами найближчим часом.';
+        form.reset(); if (success()) return; status.classList.add('ok'); status.textContent = 'Дякуємо! Ми зв’яжемося з вами найближчим часом.';
       } catch {
         status.classList.add('err'); status.textContent = 'Не вдалося надіслати заявку. Зателефонуйте нам або напишіть у Telegram.';
       } finally { btn.disabled = false; }
     });
-  }
+  });
 
+  // Any other dialog: [data-close] buttons and a click on the backdrop close it.
+  $$('dialog:not(#contacts)').forEach(d => {
+    $$('[data-close]', d).forEach(b => b.addEventListener('click', () => d.close()));
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  });
+
+  // Contact popup: any [data-contact] link opens it; Esc and the close button close it.
+  const dlg = $('#contacts');
+  if (dlg && dlg.showModal) {
+    $$('[data-contact]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      document.body.classList.remove('menu-open');
+      dlg.showModal();
+    }));
+    $('[data-close]', dlg).addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    if (location.hash === '#contacts') dlg.showModal();
+  }
 
   // Floating contact: gold button opens the list of messengers
   const fc = $('[data-float]');
