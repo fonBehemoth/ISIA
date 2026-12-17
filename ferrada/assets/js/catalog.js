@@ -275,5 +275,7 @@
   $('[data-more-btn]').addEventListener('click', () => { shown += PAGE; render(); });
   matchMedia('(max-width: 720px)').addEventListener('change', render);
 
+  // Footer location links open the catalog already filtered: catalog.html?loc=spain-marbella
+  new URLSearchParams(location.search).get('loc')?.split(',').forEach(k => { if (LOC[k]) state.loc.add(k); });
   render();
 })();

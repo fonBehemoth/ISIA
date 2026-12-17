@@ -34,7 +34,7 @@
   $$('[data-slider]').forEach(root => {
     const slides = $$('.pslider__slide', root), bars = $('.progress', root);
     const ms = 6000; root.style.setProperty('--slide-ms', ms + 'ms');
-    let i = 0, timer = null, visible = false;
+    let i = 0, visible = false;
     slides.forEach((_, n) => {
       const b = document.createElement('button');
       b.setAttribute('role', 'tab'); b.setAttribute('aria-label', T('Слайд {n}', { n: n + 1 })); b.innerHTML = '<span></span>';
@@ -46,13 +46,20 @@
       slides.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k !== i); });
       dots.forEach((d, k) => { d.classList.remove('is-active'); d.classList.toggle('is-done', k < i); d.setAttribute('aria-selected', k === i); });
       void dots[i].offsetWidth; dots[i].classList.add('is-active');
-      schedule();
+      // Load the next photo now, so the change never waits for the network.
+      slides[(i + 1) % slides.length].querySelectorAll('img[loading=lazy]').forEach(img => { img.loading = 'eager'; });
     }
-    function schedule() { clearTimeout(timer); if (!reduced.matches && visible && !root.classList.contains('paused')) timer = setTimeout(() => go(i + 1), ms); }
+    // The gold bar drives the change: when its fill animation ends, the next slide comes. Pausing the bar
+    // (hover, focus, slider off screen) pauses the slider at the same point, so the two never drift apart.
+    bars.addEventListener('animationend', e => { if (e.target.parentElement === dots[i]) go(i + 1); });
+    const schedule = () => root.classList.toggle('offscreen', !visible);
     $('[data-prev]', root).addEventListener('click', () => go(i - 1));
     $('[data-next]', root).addEventListener('click', () => go(i + 1));
-    ['mouseenter', 'focusin'].forEach(ev => root.addEventListener(ev, () => { root.classList.add('paused'); clearTimeout(timer); }));
-    ['mouseleave', 'focusout'].forEach(ev => root.addEventListener(ev, () => { root.classList.remove('paused'); schedule(); }));
+    ['mouseenter', 'focusin'].forEach(ev => root.addEventListener(ev, () => root.classList.add('paused')));
+    root.addEventListener('mouseleave', () => { if (!root.contains(document.activeElement)) root.classList.remove('paused'); });
+    root.addEventListener('focusout', e => { if (!root.contains(e.relatedTarget) && !root.matches(':hover')) root.classList.remove('paused'); });
+    // A click on an arrow leaves focus on it; drop that focus when the pointer leaves, so autoplay resumes.
+    root.addEventListener('mouseleave', () => { if (root.contains(document.activeElement) && !document.activeElement.matches(':focus-visible')) { document.activeElement.blur(); root.classList.remove('paused'); } });
     // swipe
     let x0 = null;
     root.addEventListener('pointerdown', e => { x0 = e.clientX; });
@@ -217,6 +224,15 @@
     $('[data-close]', dlg).addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     if (location.hash === '#contacts') dlg.showModal();
+  }
+
+  // Privacy policy popup, opened from the footer link.
+  const pdlg = $('#privacy');
+  if (pdlg && pdlg.showModal) {
+    $$('[data-privacy]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); pdlg.showModal(); }));
+    $('[data-close]', pdlg).addEventListener('click', () => pdlg.close());
+    pdlg.addEventListener('click', e => { if (e.target === pdlg) pdlg.close(); });
+    if (location.hash === '#privacy') pdlg.showModal();
   }
 
   // Floating contact: gold button opens the list of messengers

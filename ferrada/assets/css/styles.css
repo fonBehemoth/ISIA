@@ -147,7 +147,8 @@ ul{margin:0;padding:0;list-style:none}
 .progress button span{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
 .progress button.is-done span{transform:scaleX(1)}
 .progress button.is-active span{animation:fill var(--slide-ms,6000ms) linear forwards}
-.paused .progress button.is-active span{animation-play-state:paused}
+:is(.paused,.offscreen) .progress button.is-active span{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.progress button.is-active span{animation:none;transform:scaleX(1)}}
 @keyframes fill{to{transform:scaleX(1)}}
 
 /* Situations accordion */
@@ -160,9 +161,11 @@ ul{margin:0;padding:0;list-style:none}
 .situation__title{flex:1;font-weight:500;font-size:var(--h2);line-height:1.1;letter-spacing:-.015em}
 .situation__desc{width:400px;flex:none;font-weight:300;font-size:18px;line-height:28px;color:var(--text-secondary)}
 .situation__toggle{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--text-primary);border-radius:50%;transition:background .3s,transform .4s var(--ease)}
-.situation__toggle img{width:20px;height:20px;transition:transform .4s var(--ease)}
+.situation__toggle{position:relative}
+.situation__toggle::before,.situation__toggle::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.5px;margin:-.75px 0 0 -8px;background:currentColor;border-radius:1px;transition:transform .4s var(--ease)}
+.situation__toggle::after{transform:rotate(90deg)}
+.situation.is-open .situation__toggle::before{transform:rotate(45deg)}.situation.is-open .situation__toggle::after{transform:rotate(135deg)}
 .situation__head:hover .situation__toggle{background:#0000000a}
-.situation.is-open .situation__toggle img{transform:rotate(45deg)}
 .situation__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
 .situation.is-open .situation__panel{grid-template-rows:1fr}
 .situation__panel>div{overflow:hidden}
@@ -367,7 +370,8 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .footer__col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px}
 .footer__col a{font-weight:300;font-size:16px;line-height:24px;width:fit-content}
 .footer__col a:hover,.footer__legal a:hover{text-decoration:underline;text-underline-offset:3px}
-.footer__col--contacts a{width:100%;padding:8px 0;border-bottom:1px solid #ffffff1a}
+.footer__col--contacts{min-width:max-content}
+.footer__col--contacts a{width:100%;padding:8px 0;border-bottom:1px solid #ffffff1a;white-space:nowrap}
 .footer__secondary{display:flex;gap:80px;padding:32px 0;border-bottom:1px solid var(--gold)}
 .footer__group{display:flex;flex-direction:column;gap:16px}
 .footer__group--loc{flex:1}
@@ -375,7 +379,9 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .footer__socials a{display:grid;place-items:center;width:40px;height:40px;border-radius:4px;background:var(--green-600,#2a5a5e);transition:background .25s var(--ease)}
 .footer__socials a:hover{background:#357074}
 .footer__chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.footer__chips li{background:#ffffff08;border:1px solid #ffffff1f;border-radius:100px;padding:5px 12px 7px;font-weight:300;font-size:18px;line-height:24px}
+.footer__chips li{font-weight:300;font-size:18px;line-height:24px}
+.footer__chips a{display:block;background:#ffffff08;border:1px solid #ffffff1f;border-radius:100px;padding:5px 12px 7px;transition:background .25s var(--ease),border-color .25s var(--ease)}
+.footer__chips a:hover{background:#ffffff1a;border-color:var(--gold)}
 .footer__chips small{font-size:14px;color:var(--on-dark-secondary);margin-left:4px}
 .footer__legal{display:flex;align-items:center;gap:40px;font-size:14px;color:var(--on-dark-secondary)}
 .footer__legal a{font-weight:300;font-size:16px;color:#fff}
@@ -1032,11 +1038,14 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 
 /* Hover zoom on photo tiles across the site. rotate:.02deg + backface-visibility make Firefox render the image
    on sub-pixels while it scales, which removes the shake; isolation keeps the rounded clip during the zoom. */
-:is(.card__photo,.ogal__item,.allph__item,.road__photo,.tile--work,.tile--portrait){isolation:isolate}
-:is(.card__photo,.ogal__item,.allph__item,.road__photo,.tile--work,.tile--portrait) img{rotate:.02deg;backface-visibility:hidden}
+:is(.card__photo,.ogal__item,.allph__item,.road__photo,.tile--work,.tile--portrait,.about-hero__media){isolation:isolate}
+:is(.card__photo,.ogal__item,.allph__item,.road__photo,.tile--work,.tile--portrait,.about-hero__media) img{rotate:.02deg;backface-visibility:hidden}
 .road__photo img{transition:scale 1.2s cubic-bezier(.22,.61,.36,1),transform .9s var(--ease);will-change:scale}
 .road__photo:hover img{scale:1.1}
-@media (prefers-reduced-motion:reduce){:is(.card__photo,.ogal__item,.allph__item,.road__photo,.tile--work,.tile--portrait) img{scale:none!important}}
+.about-hero__media{overflow:hidden}
+.about-hero__media img{transition:transform .9s var(--ease),scale 1.2s cubic-bezier(.22,.61,.36,1);will-change:scale}
+.about-hero__media:hover img{scale:1.1}
+@media (prefers-reduced-motion:reduce){:is(.card__photo,.ogal__item,.allph__item,.road__photo,.tile--work,.tile--portrait,.about-hero__media) img{scale:none!important}}
 
 .ogal__item--ph{pointer-events:none}
 
@@ -1048,3 +1057,22 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .omap__marker{background:none;border:0}
 .leaflet-tooltip.omap__tip{background:#fff;border:0;border-radius:999px;padding:8px 18px;font:400 16px/1.4 Commissioner,sans-serif;color:var(--text-primary);box-shadow:0 2px 12px #0000001f}
 .leaflet-tooltip.omap__tip::before{display:none}
+
+/* Blog list and article pages */
+.news-card .h4 a{color:inherit}
+.news-card .h4 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.blog__head{display:flex;flex-direction:column;gap:24px;padding-bottom:0}
+.blog__head .lead{max-width:720px}
+.article__body{max-width:calc(960px + 2*var(--section-x));margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.crumbs{flex-wrap:wrap}
+.article__media{margin:0;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:var(--bg-surface)}
+.article__media img{width:100%;height:100%;object-fit:cover}
+.article__text{display:flex;flex-direction:column;gap:20px;align-items:flex-start;font-size:var(--body-l);line-height:1.6}
+.article__soon{padding:16px 20px;border-left:3px solid var(--gold);background:var(--tonal);width:100%}
+.article__more{max-width:calc(960px + 2*var(--section-x));margin:0 auto;display:flex;flex-direction:column;gap:32px;padding-top:0}
+.news__grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.privacy-dialog{width:min(720px,calc(100% - 32px))}
+.privacy-dialog[open]{gap:20px}
+.privacy__body{overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:8px;font-size:16px;line-height:24px;color:var(--text-secondary)}
+.privacy__body h3{margin-top:12px;font-weight:500;font-size:18px;line-height:26px;color:var(--text-primary)}
+.privacy__note{padding:12px 16px;border-left:3px solid var(--gold);background:var(--tonal)}

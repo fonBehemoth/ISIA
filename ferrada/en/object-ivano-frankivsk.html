@@ -23,7 +23,7 @@
       <a href="catalog.html" data-nav="catalog" aria-current="page">Real estate</a>
       <a href="business.html" data-nav="business">Business sale</a>
       <a href="index.html#situations">Cases</a>
-      <a href="index.html#news">Blog</a>
+      <a href="blog.html" data-nav="blog">Blog</a>
       <a href="#contacts" data-contact>Contacts</a>
     </nav>
     <div class="header__actions">
@@ -150,23 +150,44 @@
         <img src="../assets/icons/logo.svg" alt="Ferrada Group" width="170" height="48">
         <p>International real estate and investment agency. Property search, legal support for transactions and property management in the UAE, Europe and Ukraine.</p>
       </div>
-      <nav class="footer__col" aria-label="Company"><h3>Company</h3><a href="about.html">About us</a><a href="about.html#directions">Services</a><a href="index.html#situations">Cases</a><a href="index.html#news">Blog</a><a href="#contacts" data-contact>Contacts</a></nav>
+      <nav class="footer__col" aria-label="Company"><h3>Company</h3><a href="about.html">About us</a><a href="about.html#directions">Services</a><a href="index.html#situations">Cases</a><a href="blog.html">Blog</a><a href="#contacts" data-contact>Contacts</a></nav>
       <nav class="footer__col" aria-label="Services"><h3>Services</h3><a href="catalog.html">Real estate</a><a href="catalog.html">Investment</a><a href="business.html">Business sale</a><a href="partner.html">Become a partner</a></nav>
       <div class="footer__col footer__col--contacts"><h3>Contacts</h3><a href="tel:+380674075959">+380 67 407 59 59</a><a href="https://t.me/SvitlanaShvydka" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/380674075959" target="_blank" rel="noopener">WhatsApp</a><a href="viber://chat?number=%2B380674075959">Viber</a></div>
     </div>
     <div class="footer__secondary">
       <div class="footer__group"><h3>Social media</h3><div class="footer__socials"><a href="#" aria-label="Facebook"><img src="../assets/icons/social-facebook.svg" alt="" width="26" height="26"></a><a href="#" aria-label="Instagram"><img src="../assets/icons/social-instagram.svg" alt="" width="26" height="26"></a><a href="#" aria-label="TikTok"><img src="../assets/icons/social-tiktok.svg" alt="" width="26" height="26"></a><a href="#" aria-label="YouTube"><img src="../assets/icons/social-youtube.svg" alt="" width="26" height="26"></a></div></div>
-      <div class="footer__group footer__group--loc"><h3>Locations</h3><ul class="footer__chips"><li>UAE</li><li>Switzerland</li><li>Czech Republic · Prague</li><li>Spain · Torrevieja</li><li>Spain · Alicante</li><li>Spain · Benidorm</li><li>Spain · Málaga</li><li>Spain · Marbella</li><li>Italy · Milan</li><li>France · Côte d’Azur</li><li>France · Paris</li><li>Bali</li><li>Cyprus</li><li>Greece</li><li>Germany · Berlin <small>from €500,000</small></li><li>Georgia</li><li>Bulgaria</li><li>Poland · Warsaw</li></ul></div>
+      <div class="footer__group footer__group--loc"><h3>Locations</h3><ul class="footer__chips"><li><a href="catalog.html?loc=uae">UAE</a></li><li><a href="catalog.html?loc=switzerland">Switzerland</a></li><li><a href="catalog.html?loc=czech-prague">Czech Republic · Prague</a></li><li><a href="catalog.html?loc=spain-costa-blanca">Spain · Torrevieja</a></li><li><a href="catalog.html?loc=spain-costa-blanca">Spain · Alicante</a></li><li><a href="catalog.html?loc=spain-costa-blanca">Spain · Benidorm</a></li><li><a href="catalog.html?loc=spain-malaga">Spain · Málaga</a></li><li><a href="catalog.html?loc=spain-marbella">Spain · Marbella</a></li><li><a href="catalog.html?loc=italy-milan">Italy · Milan</a></li><li><a href="catalog.html?loc=france-azur">France · Côte d’Azur</a></li><li><a href="catalog.html?loc=france-paris">France · Paris</a></li><li><a href="catalog.html?loc=bali">Bali</a></li><li><a href="catalog.html?loc=cyprus">Cyprus</a></li><li><a href="catalog.html?loc=greece">Greece</a></li><li><a href="catalog.html?loc=germany-berlin">Germany · Berlin <small>from €500,000</small></a></li><li><a href="catalog.html?loc=georgia">Georgia</a></li><li><a href="catalog.html?loc=bulgaria">Bulgaria</a></li><li><a href="catalog.html?loc=poland-warsaw">Poland · Warsaw</a></li></ul></div>
     </div>
     <div class="footer__legal">
       <p>© Ferrada Group <span data-year>2026</span></p>
-      <a href="#" aria-disabled="true">Privacy policy</a>
+      <a href="#privacy" data-privacy>Privacy policy</a>
       <span class="footer__lang">EN</span>
     </div>
   </div>
 </footer>
-
-
+<dialog class="contact-dialog privacy-dialog" id="privacy" aria-labelledby="privacy-title">
+  <div class="contact-dialog__head">
+    <h2 class="h3" id="privacy-title">Privacy policy</h2>
+    <button class="contact-dialog__close" type="button" aria-label="Close" data-close><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="privacy__body">
+    <p class="privacy__note">Draft for preview. The final text and company details must be approved by a lawyer.</p>
+    <h3>Who processes the data</h3>
+    <p>The website belongs to Ferrada Group. The legal entity details will be given here.</p>
+    <h3>What data we collect</h3>
+    <p>Only what you enter in the forms yourself: name, phone or messenger, your message, and for partners the application data. We do not sell this data or share it for advertising.</p>
+    <h3>Why</h3>
+    <p>To answer your request, select properties and continue working with you.</p>
+    <h3>Technical services</h3>
+    <p>The website runs on Cloudflare. Forms are protected from spam by Cloudflare Turnstile. The consultant is notified of a new request in Telegram. Maps are loaded from OpenStreetMap.</p>
+    <h3>Cookies</h3>
+    <p>We do not use advertising cookies or tracking services.</p>
+    <h3>How long we keep it</h3>
+    <p>No longer than needed to answer and work with you, or as long as the law requires.</p>
+    <h3>Your rights</h3>
+    <p>You can ask us to show, correct or delete your data. Write to us in any messenger from the contacts page.</p>
+  </div>
+</dialog>
 <dialog class="contact-dialog" id="contacts" aria-labelledby="contacts-title">
   <div class="contact-dialog__head">
     <h2 class="h3" id="contacts-title">Contact us</h2>

@@ -29,16 +29,22 @@
 
   // 2. One observer for everything that enters once.
   const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) return;
+    if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return;
     e.target.classList.add('is-in'); e.target.dataset.done = 1; io.unobserve(e.target);
     // Drop the clip-path once the reveal is over: a leftover clip makes Firefox shake the hover zoom.
     if (e.target.matches('[data-reveal=image]')) setTimeout(() => e.target.classList.add('is-done'), 1000);
     if (e.target.matches('[data-count]')) countUp(e.target);
-  }), { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+  }), { rootMargin: '0px 0px -2% 0px', threshold: 0 });
 
   const targets = '[data-reveal], [data-inview], .road, .road__step, [data-count]';
   if (reduced) document.querySelectorAll(targets).forEach(n => n.classList.add('is-in'));
   else document.querySelectorAll(targets).forEach(n => io.observe(n));
+
+  // Lazy photos start loading well before they scroll in (Firefox's own margin is tiny, so photos used to pop in late).
+  if ('IntersectionObserver' in window) {
+    const pre = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.loading = 'eager'; pre.unobserve(e.target); } }), { rootMargin: '1500px 0px' });
+    document.querySelectorAll('img[loading=lazy]').forEach(img => pre.observe(img));
+  }
 
   // 3. Number count-up (30+ years).
   function countUp(el) {

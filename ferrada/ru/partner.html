@@ -23,7 +23,7 @@
       <a href="catalog.html" data-nav="catalog">Недвижимость</a>
       <a href="business.html" data-nav="business">Продажа бизнеса</a>
       <a href="index.html#situations">Кейсы</a>
-      <a href="index.html#news">Блог</a>
+      <a href="blog.html" data-nav="blog">Блог</a>
       <a href="#contacts" data-contact>Контакты</a>
     </nav>
     <div class="header__actions">
@@ -129,23 +129,44 @@
         <img src="../assets/icons/logo.svg" alt="Ferrada Group" width="170" height="48">
         <p>Международное агентство недвижимости и инвестиций. Подбор объектов, юридическое сопровождение сделок и управление недвижимостью в ОАЭ, Европе и Украине.</p>
       </div>
-      <nav class="footer__col" aria-label="Компания"><h3>Компания</h3><a href="about.html">О компании</a><a href="about.html#directions">Услуги</a><a href="index.html#situations">Кейсы</a><a href="index.html#news">Блог</a><a href="#contacts" data-contact>Контакты</a></nav>
+      <nav class="footer__col" aria-label="Компания"><h3>Компания</h3><a href="about.html">О компании</a><a href="about.html#directions">Услуги</a><a href="index.html#situations">Кейсы</a><a href="blog.html">Блог</a><a href="#contacts" data-contact>Контакты</a></nav>
       <nav class="footer__col" aria-label="Направления"><h3>Направления</h3><a href="catalog.html">Недвижимость</a><a href="catalog.html">Инвестиции</a><a href="business.html">Продажа бизнеса</a><a href="partner.html">Стать партнёром</a></nav>
       <div class="footer__col footer__col--contacts"><h3>Контакты</h3><a href="tel:+380674075959">+380 67 407 59 59</a><a href="https://t.me/SvitlanaShvydka" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/380674075959" target="_blank" rel="noopener">WhatsApp</a><a href="viber://chat?number=%2B380674075959">Viber</a></div>
     </div>
     <div class="footer__secondary">
       <div class="footer__group"><h3>Социальные сети</h3><div class="footer__socials"><a href="#" aria-label="Facebook"><img src="../assets/icons/social-facebook.svg" alt="" width="26" height="26"></a><a href="#" aria-label="Instagram"><img src="../assets/icons/social-instagram.svg" alt="" width="26" height="26"></a><a href="#" aria-label="TikTok"><img src="../assets/icons/social-tiktok.svg" alt="" width="26" height="26"></a><a href="#" aria-label="YouTube"><img src="../assets/icons/social-youtube.svg" alt="" width="26" height="26"></a></div></div>
-      <div class="footer__group footer__group--loc"><h3>Локации</h3><ul class="footer__chips"><li>ОАЭ</li><li>Швейцария</li><li>Чехия · Прага</li><li>Испания · Торревьеха</li><li>Испания · Аликанте</li><li>Испания · Бенидорм</li><li>Испания · Малага</li><li>Испания · Марбелья</li><li>Италия · Милан</li><li>Франция · Лазурный берег</li><li>Франция · Париж</li><li>Бали</li><li>Кипр</li><li>Греция</li><li>Германия · Берлин <small>от 500 000 €</small></li><li>Грузия</li><li>Болгария</li><li>Польша · Варшава</li></ul></div>
+      <div class="footer__group footer__group--loc"><h3>Локации</h3><ul class="footer__chips"><li><a href="catalog.html?loc=uae">ОАЭ</a></li><li><a href="catalog.html?loc=switzerland">Швейцария</a></li><li><a href="catalog.html?loc=czech-prague">Чехия · Прага</a></li><li><a href="catalog.html?loc=spain-costa-blanca">Испания · Торревьеха</a></li><li><a href="catalog.html?loc=spain-costa-blanca">Испания · Аликанте</a></li><li><a href="catalog.html?loc=spain-costa-blanca">Испания · Бенидорм</a></li><li><a href="catalog.html?loc=spain-malaga">Испания · Малага</a></li><li><a href="catalog.html?loc=spain-marbella">Испания · Марбелья</a></li><li><a href="catalog.html?loc=italy-milan">Италия · Милан</a></li><li><a href="catalog.html?loc=france-azur">Франция · Лазурный берег</a></li><li><a href="catalog.html?loc=france-paris">Франция · Париж</a></li><li><a href="catalog.html?loc=bali">Бали</a></li><li><a href="catalog.html?loc=cyprus">Кипр</a></li><li><a href="catalog.html?loc=greece">Греция</a></li><li><a href="catalog.html?loc=germany-berlin">Германия · Берлин <small>от 500 000 €</small></a></li><li><a href="catalog.html?loc=georgia">Грузия</a></li><li><a href="catalog.html?loc=bulgaria">Болгария</a></li><li><a href="catalog.html?loc=poland-warsaw">Польша · Варшава</a></li></ul></div>
     </div>
     <div class="footer__legal">
       <p>© Ferrada Group <span data-year>2026</span></p>
-      <a href="#" aria-disabled="true">Политика конфиденциальности</a>
+      <a href="#privacy" data-privacy>Политика конфиденциальности</a>
       <span class="footer__lang">RU</span>
     </div>
   </div>
 </footer>
-
-
+<dialog class="contact-dialog privacy-dialog" id="privacy" aria-labelledby="privacy-title">
+  <div class="contact-dialog__head">
+    <h2 class="h3" id="privacy-title">Политика конфиденциальности</h2>
+    <button class="contact-dialog__close" type="button" aria-label="Закрыть" data-close><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="privacy__body">
+    <p class="privacy__note">Черновик для предварительного просмотра. Окончательный текст и реквизиты компании нужно согласовать с юристом.</p>
+    <h3>Кто обрабатывает данные</h3>
+    <p>Сайт принадлежит Ferrada Group. Реквизиты юридического лица будут указаны здесь.</p>
+    <h3>Какие данные мы собираем</h3>
+    <p>Только то, что вы сами указываете в формах: имя, телефон или мессенджер, ваше сообщение, а для партнёров — данные анкеты. Мы не продаём и не передаём эти данные для рекламы.</p>
+    <h3>Зачем</h3>
+    <p>Чтобы ответить на ваш запрос, подобрать объекты и вести дальнейшее сотрудничество.</p>
+    <h3>Технические сервисы</h3>
+    <p>Сайт работает на Cloudflare. Формы защищены от спама Cloudflare Turnstile. О новой заявке консультант получает уведомление в Telegram. Карты загружаются с OpenStreetMap.</p>
+    <h3>Cookies</h3>
+    <p>Мы не используем рекламные cookies и сервисы отслеживания.</p>
+    <h3>Сколько храним</h3>
+    <p>Не дольше, чем нужно для ответа и сотрудничества, или столько, сколько требует закон.</p>
+    <h3>Ваши права</h3>
+    <p>Вы можете попросить показать, исправить или удалить ваши данные. Напишите нам в любой мессенджер со страницы контактов.</p>
+  </div>
+</dialog>
 <dialog class="contact-dialog" id="contacts" aria-labelledby="contacts-title">
   <div class="contact-dialog__head">
     <h2 class="h3" id="contacts-title">Связаться с нами</h2>
