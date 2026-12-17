@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Тест зуму для Firefox</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f7f6f3;margin:0;padding:32px;color:#1b1b1b}
+h1{font-size:24px;margin:0 0 8px}p{margin:0 0 24px;color:#555}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1300px}
+figure{margin:0}figcaption{font-size:20px;font-weight:600;margin-top:10px}
+.ph{aspect-ratio:1;border-radius:16px;overflow:hidden;background:#efede8}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* A — як зараз на сайті */
+.a img{transition:scale 1.2s cubic-bezier(.22,.61,.36,1);will-change:transform,scale;rotate:.02deg;backface-visibility:hidden}.a{isolation:isolate}.a:hover img{scale:1.12}
+/* B — transform, will-change: transform */
+.b img{transition:transform 1.2s cubic-bezier(.22,.61,.36,1);will-change:transform}.b:hover img{transform:scale(1.12)}
+/* C — transform без will-change, з rotate-хаком */
+.c img{transition:transform 1.2s cubic-bezier(.22,.61,.36,1);transform:scale(1) rotate(.01deg)}.c:hover img{transform:scale(1.12) rotate(.01deg)}
+/* D — translateZ + perspective */
+.d img{transition:transform 1.2s cubic-bezier(.22,.61,.36,1);transform:perspective(1px) translateZ(0) scale(1)}.d:hover img{transform:perspective(1px) translateZ(0) scale(1.12)}
+/* E — фон замість img */
+.e{background:url(assets/img/obj-damac.webp) center/cover;transition:background-size 1.2s}.e:hover{background-size:112%}
+.e{background-size:100%}
+/* F — без анімації масштабу: м’яке затемнення */
+.f img{transition:filter .6s}.f:hover img{filter:brightness(1.08) saturate(1.1)}
+</style></head><body>
+<h1>Тест зуму для Firefox</h1>
+<p>Наведіть мишку на кожну картку. Напишіть букву, де зум плавний, без дрожання.</p>
+<div class="grid">
+<figure><div class="ph a"><img src="assets/img/obj-damac.webp" alt=""></div><figcaption>A — як зараз</figcaption></figure>
+<figure><div class="ph b"><img src="assets/img/obj-damac.webp" alt=""></div><figcaption>B</figcaption></figure>
+<figure><div class="ph c"><img src="assets/img/obj-damac.webp" alt=""></div><figcaption>C</figcaption></figure>
+<figure><div class="ph d"><img src="assets/img/obj-damac.webp" alt=""></div><figcaption>D</figcaption></figure>
+<figure><div class="ph e"></div><figcaption>E</figcaption></figure>
+<figure><div class="ph f"><img src="assets/img/obj-damac.webp" alt=""></div><figcaption>F — без зуму, лише світліше</figcaption></figure>
+</div></body></html>
