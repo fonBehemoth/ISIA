@@ -1,0 +1,65 @@
+// Scroll-driven entrances. Original code; the feel (line-by-line headings, horizontal photo wipes)
+// follows the reference the client chose. Body text is intentionally NOT animated.
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Split headings into visual lines, so each line slides up from its own mask.
+  function splitLines(el) {
+    const text = el.textContent.trim().replace(/\s+/g, ' ');
+    const words = text.split(' ');
+    el.textContent = '';
+    const spans = words.map(w => { const s = document.createElement('span'); s.textContent = w + ' '; s.style.display = 'inline'; el.append(s); return s; });
+    const lines = [];
+    let top = null;
+    spans.forEach(s => { const t = s.offsetTop; if (t !== top) { lines.push([]); top = t; } lines.at(-1).push(s.textContent); });
+    el.textContent = '';
+    lines.forEach((ws, i) => {
+      const outer = document.createElement('span'); outer.className = 'reveal-line'; outer.style.setProperty('--i', i);
+      const inner = document.createElement('span'); inner.textContent = ws.join('').trimEnd();
+      outer.append(inner); el.append(outer);
+    });
+    el.setAttribute('aria-label', text);
+  }
+  const headings = [...document.querySelectorAll('[data-reveal=lines]')];
+  const resplit = () => headings.forEach(h => { if (!h.dataset.text) h.dataset.text = h.textContent; else h.textContent = h.dataset.text; splitLines(h); if (h.dataset.done) h.classList.add('is-in'); });
+  if (!reduced) {
+    (document.fonts?.ready || Promise.resolve()).then(resplit);
+    let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; resplit(); } });
+  }
+
+  // 2. One observer for everything that enters once.
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-in'); e.target.dataset.done = 1; io.unobserve(e.target);
+    if (e.target.matches('[data-count]')) countUp(e.target);
+  }), { rootMargin: '0px 0px -12% 0px', threshold: .15 });
+
+  const targets = '[data-reveal], [data-inview], .road, .road__step, [data-count]';
+  if (reduced) document.querySelectorAll(targets).forEach(n => n.classList.add('is-in'));
+  else document.querySelectorAll(targets).forEach(n => io.observe(n));
+
+  // 3. Number count-up (30+ years).
+  function countUp(el) {
+    const end = +el.dataset.count, t0 = performance.now(), d = 1400;
+    const tick = t => { const p = Math.min(1, (t - t0) / d); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+
+  // 4. Gentle parallax on large photos (only on devices with a fine pointer).
+  if (!reduced && matchMedia('(pointer: fine)').matches) {
+    const items = [...document.querySelectorAll('.tile--work > img, .road__photo img')];
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = innerHeight;
+      items.forEach(img => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const p = (r.top + r.height / 2 - vh / 2) / vh; // -1..1
+        img.style.translate = `0 ${(-p * 18).toFixed(1)}px`;
+      });
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    update();
+  }
+})();
