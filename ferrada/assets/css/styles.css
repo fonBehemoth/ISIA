@@ -148,7 +148,7 @@ ul{margin:0;padding:0;list-style:none}
 .situations{border-top:0}
 .situation{border-bottom:1px solid var(--divider)}
 .situation:nth-child(odd){background:var(--tonal)}
-.situation__head{display:flex;gap:40px;align-items:flex-start;width:100%;padding:40px 32px;text-align:left}
+.situation__head{display:flex;gap:40px;align-items:flex-start;width:100%;padding:40px 32px;text-align:left;cursor:pointer}
 .situation__num{width:48px;flex:none;font-size:14px;line-height:20px;color:var(--text-secondary)}
 .situation__row{display:flex;gap:64px;flex:1;min-width:0}
 .situation__title{flex:1;font-weight:500;font-size:var(--h2);line-height:1.1;letter-spacing:-.015em}
@@ -362,7 +362,9 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .footer__lang{margin-left:auto;font-size:16px;color:#fff}
 
 /* Floating contact */
-.float-contact{position:fixed;right:24px;bottom:32px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.float-contact{position:fixed;right:24px;bottom:32px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
+/* Only the button and the open links take clicks: the hidden list must not cover the page under it. */
+.float-contact__toggle,.float-contact.is-open .float-contact__list li{pointer-events:auto}
 .float-contact__toggle{display:grid;place-items:center;width:60px;height:60px;border-radius:12px;border:1px solid var(--gold);background:#f7f6f3cc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;padding:0}
 .float-contact__toggle span{display:grid;place-items:center;width:48px;height:48px;border-radius:6px;background:var(--gold);transition:background .25s var(--ease)}
 .float-contact__toggle:hover span{background:#a37c47}
@@ -928,6 +930,10 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .pform{padding-left:16px;padding-right:16px}
   .pform__submit .btn{width:100%}
 }
+
+/* Cloudflare Turnstile slot (empty unless a check is needed) */
+.ts-slot:empty{display:none}
+.ts-slot{margin:8px 0 16px}
 
 /* Contact popup (design: Contact / Popup, 560 wide) */
 .contact-dialog{width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);border:0;border-radius:var(--r-lg);padding:31px 40px 40px;background:#fff;color:var(--text-primary);box-shadow:0 24px 64px #0000002e}

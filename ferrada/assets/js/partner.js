@@ -90,7 +90,7 @@
       status.textContent = ''; done();
     } catch {
       status.classList.add('err'); status.textContent = 'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у Telegram.';
-    } finally { btn.disabled = false; }
+    } finally { btn.disabled = false; document.dispatchEvent(new Event('ferrada:sent')); }
   });
   paint();
 })();

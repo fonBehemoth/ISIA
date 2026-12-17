@@ -14,6 +14,7 @@
   const INVEST = Object.fromEntries($$('input[name=invest]').map(i => [i.value, i.closest('label').textContent.trim()]));
   const BEDS = ['', '1+', '2+', '3+', '4+', '5+'];
   const CUR = { EUR: '€', USD: '$', UAH: '₴' };
+  const RATE = { USD: 1, EUR: 0.86, UAH: 41.8 }; // demo rates, same as the object page
 
   const empty = () => ({ loc: new Set(), type: new Set(), invest: new Set(), beds: 0, price: { cur: 'EUR', min: null, max: null }, extra: new Map() });
   let state = empty(), sort = 'new', shown = PAGE, page = 1;
@@ -40,6 +41,14 @@
     if (s.loc.size && ![...s.loc].some(k => locs.includes(k))) return false;
     if (s.type.size && !s.type.has(card.dataset.type)) return false;
     if (s.invest.size && !s.invest.has(card.dataset.invest)) return false;
+    // Price (stored in USD) and bedrooms filter only cards that carry the data; cards without it stay visible.
+    const usd = +card.dataset.price;
+    if (usd && (s.price.min != null || s.price.max != null)) {
+      const v = usd * (RATE[s.price.cur] || 1);
+      if (s.price.min != null && v < s.price.min) return false;
+      if (s.price.max != null && v > s.price.max) return false;
+    }
+    if (s.beds && card.dataset.beds && +card.dataset.beds < s.beds) return false;
     return true;
   };
   const count = s => cards.filter(c => matches(c, s)).length;

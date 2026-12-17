@@ -137,9 +137,33 @@
         form.reset(); if (success()) return; status.classList.add('ok'); status.textContent = 'Дякуємо! Ми зв’яжемося з вами найближчим часом.';
       } catch {
         status.classList.add('err'); status.textContent = 'Не вдалося надіслати заявку. Зателефонуйте нам або напишіть у Telegram.';
-      } finally { btn.disabled = false; }
+      } finally { btn.disabled = false; document.dispatchEvent(new Event('ferrada:sent')); }
     });
   });
+
+  // Cloudflare Turnstile: the server says whether it is on (/api/config). The widget puts a hidden
+  // cf-turnstile-response input into the form, so the existing submit code sends the token as is.
+  const forms = $$('form[data-lead], form[data-partner]');
+  if (!demo && forms.length && location.protocol === 'https:') {
+    fetch('/api/config', { headers: { Accept: 'application/json' } })
+      .then(r => (r.ok ? r.json() : null))
+      .then(cfg => {
+        if (!cfg || !cfg.siteKey) return;
+        window.ferradaTurnstile = () => forms.forEach(form => {
+          const slot = document.createElement('div');
+          slot.className = 'ts-slot';
+          const submit = $('button[type=submit]', form);
+          (submit ? submit.parentElement === form ? submit : submit.parentElement : form).before(slot);
+          window.turnstile.render(slot, { sitekey: cfg.siteKey, action: form.matches('[data-partner]') ? 'partner' : 'enquiry', appearance: 'interaction-only', language: 'uk' });
+        });
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ferradaTurnstile';
+        s.async = true; document.head.append(s);
+      })
+      .catch(() => {});
+  }
+  // After a successful send the token is used up: get a fresh one for the next submit.
+  document.addEventListener('ferrada:sent', () => window.turnstile && $$('.ts-slot').forEach(s => window.turnstile.reset(s)));
 
   // Any other dialog: [data-close] buttons and a click on the backdrop close it.
   $$('dialog:not(#contacts)').forEach(d => {
