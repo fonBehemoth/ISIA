@@ -17,4 +17,6 @@
   root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', play);
   root.addEventListener('focusin', stop); root.addEventListener('focusout', play);
   play();
+  // First photo zooms out on load too (CSS holds it at 1.12 until the slider is ready).
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
 })();

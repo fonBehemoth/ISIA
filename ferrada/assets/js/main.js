@@ -165,6 +165,38 @@
   // After a successful send the token is used up: get a fresh one for the next submit.
   document.addEventListener('ferrada:sent', () => window.turnstile && $$('.ts-slot').forEach(s => window.turnstile.reset(s)));
 
+  // Phone links on a computer: tel: would ask Windows/macOS for a calling app (Phone Link, Skype, FaceTime…).
+  // There we copy the number and say so; phones and tablets still dial.
+  const canDial = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (!canDial) {
+    let toast, hideT;
+    const show = msg => {
+      if (!toast) { toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.append(toast); }
+      toast.textContent = msg; toast.classList.add('is-on');
+      clearTimeout(hideT); hideT = setTimeout(() => toast.classList.remove('is-on'), 3500);
+    };
+    const pretty = n => n.replace(/^\+41(\d{2})(\d{3})(\d{2})(\d{2})$/, '+41 $1 $2 $3 $4').replace(/^\+380(\d{2})(\d{3})(\d{2})(\d{2})$/, '+380 $1 $2 $3 $4');
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="tel:"]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const num = pretty(a.getAttribute('href').slice(4));
+      const done = () => show(`Номер ${num} скопійовано`);
+      (navigator.clipboard ? navigator.clipboard.writeText(num) : Promise.reject()).then(done, () => show(`Наш номер: ${num}`));
+    });
+  }
+
+  // Home page: "Кейси" and "Блог" point to sections, so mark them while that section is on screen.
+  const spy = $$('.nav a[href^="index.html#"]').map(a => [a, document.getElementById(a.getAttribute('href').split('#')[1])]).filter(([a, s]) => s && /(^|\/)(index\.html)?$/.test(location.pathname));
+  if (spy.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      const link = spy.find(([, s]) => s === en.target)[0];
+      if (en.isIntersecting) { spy.forEach(([a]) => a.removeAttribute('aria-current')); link.setAttribute('aria-current', 'true'); }
+      else link.removeAttribute('aria-current');
+    }), { rootMargin: '-40% 0px -50% 0px' });
+    spy.forEach(([, s]) => io.observe(s));
+  }
+
   // Any other dialog: [data-close] buttons and a click on the backdrop close it.
   $$('dialog:not(#contacts)').forEach(d => {
     $$('[data-close]', d).forEach(b => b.addEventListener('click', () => d.close()));
