@@ -113,3 +113,36 @@
     addEventListener('resize', fits); fits();
   }
 })();
+
+// --- interactive map ------------------------------------------------------------------------------------
+// The static map picture shows first. When the map comes near the screen, Leaflet (self-hosted) and the
+// OpenStreetMap tiles load and replace it. Wheel zoom stays off until the map is clicked, so the page scrolls.
+(() => {
+  const fig = document.querySelector('.omap[data-lat][data-lng]');
+  if (!fig) return;
+  const base = new URL('../vendor/leaflet/', document.currentScript.src);
+  const load = () => new Promise((ok, fail) => {
+    const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: base + 'leaflet.css' });
+    const js = Object.assign(document.createElement('script'), { src: base + 'leaflet.js', onload: ok, onerror: fail });
+    document.head.append(css, js);
+  });
+  const start = async () => {
+    await load();
+    const L = window.L, at = [+fig.dataset.lat, +fig.dataset.lng];
+    const box = document.createElement('div');
+    box.className = 'omap__live';
+    fig.append(box);
+    const map = L.map(box, { center: at, zoom: +fig.dataset.zoom || 14, scrollWheelZoom: false, attributionControl: true });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+    const pin = fig.querySelector('.omap__pin')?.getAttribute('src');
+    const marker = L.marker(at, { icon: L.divIcon({ className: 'omap__marker', html: pin ? `<img src="${pin}" alt="" width="32" height="32">` : '', iconSize: [32, 32], iconAnchor: [16, 30] }) }).addTo(map);
+    const label = fig.querySelector('.omap__badge')?.textContent;
+    if (label) marker.bindTooltip(label, { permanent: true, direction: 'top', offset: [0, -30], className: 'omap__tip' });
+    map.once('click', () => map.scrollWheelZoom.enable());
+    map.whenReady(() => fig.classList.add('is-live'));
+  };
+  new IntersectionObserver((entries, io) => {
+    if (entries.some(e => e.isIntersecting)) { io.disconnect(); start().catch(() => {}); }
+  }, { rootMargin: '400px 0px' }).observe(fig);
+})();

@@ -5,6 +5,11 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   // Header stays in place (sticky); the client did not want it to slide away on scroll.
+  const headerEl = $('.header');
+  if (headerEl) {
+    const glass = () => headerEl.classList.toggle('is-scrolled', scrollY > 40);
+    addEventListener('scroll', glass, { passive: true }); glass();
+  }
 
   // Mobile menu
   const burger = $('.burger');
@@ -179,15 +184,16 @@
     });
   }
 
-  // Home page: "Кейси" and "Блог" point to sections; mark the link while its section fills the middle of the screen.
+  // Home page: "Кейси" and "Блог" point to sections; mark the link while its section is on screen.
   const spy = $$('.nav a[href*="#"]').map(a => [a, document.getElementById(a.getAttribute('href').split('#')[1])])
     .filter(([a, s]) => s && a.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, ''));
   if (spy.length) {
     let raf = 0;
     const mark = () => {
       raf = 0;
-      const line = innerHeight * 0.45;
-      const cur = spy.find(([, s]) => { const r = s.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
+      // Lit from the moment the section reaches 60% of the screen until less than 120px of it is left under the header.
+      const head = $('.header')?.getBoundingClientRect().bottom || 0;
+      const cur = spy.find(([, s]) => { const r = s.getBoundingClientRect(); return r.top <= innerHeight * 0.6 && r.bottom > head + 120; });
       spy.forEach(([a]) => (cur && a === cur[0] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
     };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true });
