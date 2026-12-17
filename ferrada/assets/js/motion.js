@@ -32,7 +32,7 @@
     if (!e.isIntersecting) return;
     e.target.classList.add('is-in'); e.target.dataset.done = 1; io.unobserve(e.target);
     if (e.target.matches('[data-count]')) countUp(e.target);
-  }), { rootMargin: '0px 0px -12% 0px', threshold: .15 });
+  }), { rootMargin: '0px 0px -6% 0px', threshold: 0 });
 
   const targets = '[data-reveal], [data-inview], .road, .road__step, [data-count]';
   if (reduced) document.querySelectorAll(targets).forEach(n => n.classList.add('is-in'));

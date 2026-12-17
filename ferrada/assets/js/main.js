@@ -4,14 +4,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Header hides on scroll down, returns on scroll up.
-  const header = $('.header');
-  let lastY = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    if (!document.body.classList.contains('menu-open')) header.classList.toggle('is-hidden', y > 200 && y > lastY);
-    lastY = y;
-  }, { passive: true });
+  // Header stays in place (sticky); the client did not want it to slide away on scroll.
 
   // Mobile menu
   const burger = $('.burger');
@@ -186,15 +179,19 @@
     });
   }
 
-  // Home page: "Кейси" and "Блог" point to sections, so mark them while that section is on screen.
-  const spy = $$('.nav a[href^="index.html#"]').map(a => [a, document.getElementById(a.getAttribute('href').split('#')[1])]).filter(([a, s]) => s && /(^|\/)(index\.html)?$/.test(location.pathname));
-  if (spy.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-      const link = spy.find(([, s]) => s === en.target)[0];
-      if (en.isIntersecting) { spy.forEach(([a]) => a.removeAttribute('aria-current')); link.setAttribute('aria-current', 'true'); }
-      else link.removeAttribute('aria-current');
-    }), { rootMargin: '-40% 0px -50% 0px' });
-    spy.forEach(([, s]) => io.observe(s));
+  // Home page: "Кейси" and "Блог" point to sections; mark the link while its section fills the middle of the screen.
+  const spy = $$('.nav a[href*="#"]').map(a => [a, document.getElementById(a.getAttribute('href').split('#')[1])])
+    .filter(([a, s]) => s && a.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, ''));
+  if (spy.length) {
+    let raf = 0;
+    const mark = () => {
+      raf = 0;
+      const line = innerHeight * 0.45;
+      const cur = spy.find(([, s]) => { const r = s.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
+      spy.forEach(([a]) => (cur && a === cur[0] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true });
+    addEventListener('resize', mark); mark();
   }
 
   // Any other dialog: [data-close] buttons and a click on the backdrop close it.
