@@ -72,7 +72,7 @@
         rafR = 0;
         const r = roadEl.querySelector('.road__line').getBoundingClientRect(), y = innerHeight * 0.6;
         roadEl.style.setProperty('--p', Math.max(0, Math.min(1, (y - r.top) / Math.max(1, r.height))).toFixed(4));
-        stepsR.forEach(s => { if (!s.classList.contains('is-lit') && s.querySelector('.road__axis').getBoundingClientRect().top < y) s.classList.add('is-lit'); });
+        stepsR.forEach(s => { const t = s.querySelector('.road__axis').getBoundingClientRect().top, on = s.classList.contains('is-lit'); if (!on && t < y) s.classList.add('is-lit'); else if (on && t > y + 60) s.classList.remove('is-lit'); });
       };
       addEventListener('scroll', () => { if (!rafR) rafR = requestAnimationFrame(upd); }, { passive: true });
       addEventListener('resize', upd); upd();
