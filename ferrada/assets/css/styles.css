@@ -512,7 +512,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .about-hero__text{gap:32px}
   .offices{gap:8px;flex-wrap:nowrap}
   .office{min-width:0;padding-left:12px}
-  .about-hero .office{padding:0 12px;border:1px solid var(--gold)}
+  .about-hero .office{padding:12px;border:1px solid var(--gold)}
   .about-hero .office__icon{margin-top:0}
   .office__icon{width:40px;height:40px;margin-bottom:12px}
   .office__city{font-size:14px}
