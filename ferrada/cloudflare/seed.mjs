@@ -108,7 +108,7 @@ export default {
    },
    "agent": {
     "name": "Світлана Швидка",
-    "role": "Засновниця Ferrada Group, консультант з нерухомості",
+    "role": "Співзасновниця Ferrada Group, консультант з нерухомості",
     "photo": "/assets/img/agent-svitlana.webp"
    },
    "seoTitle": "Рідкісний прибережний шедевр, якому немає рівних — вілла в Марбельї",

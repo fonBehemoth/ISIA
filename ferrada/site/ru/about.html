@@ -16,7 +16,7 @@
 
 <header class="header" id="top">
   <div class="header__inner">
-    <a class="header__logo" href="index.html" aria-label="Ferrada Group — на главную"><img src="../assets/icons/logo.svg" alt="Ferrada Group" width="170" height="48"></a>
+    <a class="header__logo" href="index.html" aria-label="Ferrada Group — на главную"><img src="../assets/icons/logo.svg" alt="Ferrada Group" width="174" height="56"></a>
     <nav class="nav" id="nav" aria-label="Главное меню">
       <a href="about.html" data-nav="about" aria-current="page">О компании</a>
       <a href="catalog.html" data-nav="catalog">Недвижимость</a>
@@ -59,23 +59,26 @@
 
   <section class="section about-dirs" id="directions" aria-labelledby="dirs-title">
     <div class="section-head"><div class="section-head__title"><h2 class="h1" id="dirs-title" data-reveal="lines">Направления работы</h2></div></div>
-    <div class="dir-cards">
-      <article class="dir-card dir-card--dark" data-reveal="rise" style="--i:0">
-        <div class="dir-card__content"><span class="badge">Направление 01</span><h3 class="h3">Недвижимость</h3><p>Подбираем объекты для жизни и инвестиций, сопровождаем покупку и продажу. Работаем в 30 локациях в Украине и за рубежом.</p></div>
-        <img class="dir-card__art" src="../assets/img/dir-art-1.svg" alt="" width="280" height="280" loading="lazy">
-      </article>
-      <article class="dir-card" data-reveal="rise" style="--i:1">
-        <div class="dir-card__content"><span class="badge">Направление 02</span><h3 class="h3">Бизнес-консалтинг</h3><p>Готовим бизнес к продаже и сопровождаем сделки в Украине. Помогаем малым компаниям разобраться в причинах кассовых разрывов и наладить работу отдела продаж.</p></div>
-        <img class="dir-card__art" src="../assets/img/dir-art-2.svg" alt="" width="280" height="280" loading="lazy">
-      </article>
-      <article class="dir-card" data-reveal="rise" style="--i:2">
-        <div class="dir-card__content"><span class="badge">Направление 03</span><h3 class="h3">Стратегический маркетинг</h3><p>Вместе с собственником определяем, чем компания выделяется на рынке, и выстраиваем продвижение, которое отвечает его целям и возможностям команды.</p></div>
-        <img class="dir-card__art" src="../assets/img/dir-art-3.svg" alt="" width="280" height="280" loading="lazy">
-      </article>
-      <article class="dir-card dir-card--tint" data-reveal="rise" style="--i:3">
-        <div class="dir-card__content"><span class="badge">Направление 04</span><h3 class="h3">AI-агенты</h3><p>Подбираем процессы для автоматизации и внедряем AI-помощников под конкретные задачи команды.</p></div>
-        <img class="dir-card__art" src="../assets/img/dir-art-4.svg" alt="" width="280" height="280" loading="lazy">
-      </article>
+    <div class="dir-bento">
+      <div class="dir-row dir-row--1">
+        <article class="dir-tile dir-tile--photo" data-reveal="rise" style="--i:0">
+          <img class="dir-tile__bg" src="../assets/img/about-dir-house.webp" alt="Современный дом с бассейном" width="1032" height="440" loading="lazy">
+          <div class="dir-tile__content"><h3 class="dir-tile__title">Недвижимость</h3><p>Подбираем объекты для жизни и инвестиций, сопровождаем покупку и продажу. Работаем в 30 локациях в Украине и за рубежом.</p></div>
+        </article>
+        <article class="dir-tile dir-tile--teal" data-reveal="rise" style="--i:1">
+          <svg class="dir-tile__line" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 112 C60 108 90 96 130 84 S200 70 240 48 S330 20 400 6" fill="none" stroke="#b58c54" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+          <div class="dir-tile__content"><h3 class="dir-tile__title">Бизнес-консалтинг</h3><p>Готовим бизнес к продаже и сопровождаем сделки в Украине. Помогаем малым компаниям разобраться в причинах кассовых разрывов и наладить работу отдела продаж.</p></div>
+        </article>
+      </div>
+      <div class="dir-row dir-row--2">
+        <article class="dir-tile dir-tile--gold" data-reveal="rise" style="--i:0">
+          <div class="dir-tile__content"><h3 class="dir-tile__title">Стратегический маркетинг</h3><p>Вместе с собственником определяем, чем компания выделяется на рынке, и выстраиваем продвижение, которое отвечает его целям и возможностям команды.</p></div>
+        </article>
+        <figure class="dir-photo" data-reveal="image"><img src="../assets/img/about-dir-couple.webp" alt="Довольные клиенты Ferrada Group" width="880" height="880" loading="lazy"></figure>
+        <article class="dir-tile dir-tile--tint" data-reveal="rise" style="--i:2">
+          <div class="dir-tile__content"><h3 class="dir-tile__title">AI-агенты</h3><p>Подбираем процессы для автоматизации и внедряем AI-помощников под конкретные задачи команды.</p></div>
+        </article>
+      </div>
     </div>
   </section>
 </main>
@@ -85,7 +88,7 @@
   <div class="footer__inner">
     <div class="footer__main">
       <div class="footer__brand">
-        <img src="../assets/icons/logo.svg" alt="Ferrada Group" width="170" height="48">
+        <img src="../assets/icons/logo.svg" alt="Ferrada Group" width="198" height="64">
         <p>Международное агентство недвижимости и инвестиций. Подбор объектов, юридическое сопровождение сделок и управление недвижимостью в ОАЭ, Европе и Украине.</p>
       </div>
       <nav class="footer__col" aria-label="Компания"><h3>Компания</h3><a href="about.html">О компании</a><a href="about.html#directions">Услуги</a><a href="index.html#situations">Кейсы</a><a href="blog.html">Блог</a><a href="#contacts" data-contact>Контакты</a></nav>

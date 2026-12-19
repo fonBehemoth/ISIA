@@ -72,7 +72,7 @@ ul{margin:0;padding:0;list-style:none}
 /* Below the first screen the header turns translucent with a blur, so the page shows through. */
 .header.is-scrolled{background:rgb(247 246 243 / .72);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 .header__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px clamp(20px,5.42vw,104px)}
-.header__logo img{width:170px;height:48px}
+.header__logo img{width:174px;height:56px}
 .nav{display:flex;gap:clamp(20px,1.875vw,36px)}
 .nav a{position:relative;padding:10px 0 8px;font-size:18px;line-height:28px;white-space:nowrap}
 .cta-short{display:none}
@@ -317,8 +317,6 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .js [data-reveal=rise].is-in{opacity:1;transform:none}
 .js .card[data-reveal=rise],.js .news-card[data-reveal=rise],.js .dir-card[data-reveal=rise],.js .tile[data-reveal=rise]{transform:translateX(-40px)}
 .js .card[data-reveal=rise].is-in,.js .news-card[data-reveal=rise].is-in,.js .dir-card[data-reveal=rise].is-in,.js .tile[data-reveal=rise].is-in{transform:none}
-.js .road__line{transform:scaleY(0);transition:transform 2.4s var(--ease)}
-.js .road.is-in .road__line{transform:scaleY(1)}
 .js .road__step [data-side=left]{opacity:0;transform:translateX(-48px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .road__step [data-side=right]{opacity:0;transform:translateX(48px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .road__step .road__axis img{transform:scale(0);transition:transform .5s var(--ease) .15s}
@@ -441,7 +439,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 }
 @media (max-width:720px){
   .header__inner{padding:12px 20px}
-  .header__logo img{width:128px;height:36px}
+  .header__logo img{width:136px;height:44px}
   .hero{min-height:640px}
   .hero__text{top:auto;bottom:40px;transform:none;gap:32px}
   .hero__scenarios{flex-direction:column;gap:20px}
@@ -512,6 +510,8 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .about-hero__text{gap:32px}
   .offices{gap:8px;flex-wrap:nowrap}
   .office{min-width:0;padding-left:12px}
+  .about-hero .office{padding:12px;border:1px solid var(--gold)}
+  .about-hero .office__icon{margin-top:0}
   .office__icon{width:40px;height:40px;margin-bottom:12px}
   .office__city{font-size:14px}
   .office__country{font-size:16px;line-height:24px}
@@ -1087,3 +1087,77 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .privacy__body{overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:8px;font-size:16px;line-height:24px;color:var(--text-secondary)}
 .privacy__body h3{margin-top:12px;font-weight:500;font-size:18px;line-height:26px;color:var(--text-primary)}
 .privacy__note{padding:12px 16px;border-left:3px solid var(--gold);background:var(--tonal)}
+
+/* About: direction bento */
+.dir-bento{display:flex;flex-direction:column;gap:24px}
+.dir-row{display:flex;gap:24px}
+.dir-row>*{min-width:0;height:clamp(400px,23vw,440px)}
+.dir-row--1>:nth-child(1){flex:1032 1 0}.dir-row--1>:nth-child(2){flex:624 1 0}
+.dir-row--2>:nth-child(1){flex:624 1 0}.dir-row--2>:nth-child(2){flex:440 1 0}.dir-row--2>:nth-child(3){flex:568 1 0}
+.dir-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;border-radius:var(--r-lg);overflow:hidden;color:#fff;isolation:isolate}
+.dir-tile__content{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;max-width:544px}
+.dir-tile__title{margin:0;font-weight:500;font-size:32px;line-height:38px;letter-spacing:-.01em}
+.dir-tile p{margin:0;font-weight:300;font-size:18px;line-height:28px}
+.dir-tile--photo::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,#0f3336cc,#0f333600 85%)}
+.dir-tile__bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:scale 1.2s cubic-bezier(.22,.61,.36,1)}
+.dir-tile--photo:hover .dir-tile__bg{scale:1.06}
+.dir-tile--teal{background:linear-gradient(135deg,#1f5459,#0f3336)}
+.dir-tile--teal p{color:#a8c2bf}
+.dir-tile--gold{background:#b58c54}
+.dir-tile--tint{background:#b58c5414;color:var(--text-primary)}
+.dir-tile--tint p{color:var(--text-secondary)}
+.dir-photo{margin:0;border-radius:var(--r-lg);overflow:hidden;isolation:isolate;background:var(--bg-surface)}
+.dir-photo img{width:100%;height:100%;object-fit:cover;rotate:.02deg;backface-visibility:hidden;transition:scale 1.2s cubic-bezier(.22,.61,.36,1)}
+.dir-photo:hover img{scale:1.1}
+@media (max-width:1200px){.dir-tile{padding:32px}.dir-tile__title{font-size:28px;line-height:34px}.dir-row>*{height:400px}}
+@media (max-width:900px){.dir-row{flex-direction:column;gap:12px}.dir-bento{gap:12px}.dir-row>*{flex:none!important;height:auto;min-height:240px}.dir-row--1>:nth-child(1){min-height:360px}.dir-photo{height:auto!important;aspect-ratio:1}.dir-tile{padding:16px}.dir-tile__title{font-size:24px;line-height:28px}.dir-tile p{font-size:16px;line-height:24px}}
+
+/* About tiles: quiet motion */
+.dir-tile--teal{background:linear-gradient(135deg,#1f5459,#0f3336,#1a4a4f,#0f3336);background-size:300% 300%;animation:dirDrift 18s ease-in-out infinite alternate}
+@keyframes dirDrift{from{background-position:0 0}to{background-position:100% 100%}}
+.dir-tile__line{position:absolute;left:0;right:0;top:0;width:100%;height:55%;z-index:0;opacity:.55;pointer-events:none}
+.dir-tile__line path{stroke-dasharray:1;stroke-dashoffset:1}
+.js .dir-tile.is-in .dir-tile__line path{stroke-dashoffset:0;transition:stroke-dashoffset 2.2s cubic-bezier(.22,.61,.36,1) .5s}
+.dir-tile--gold::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(105deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.js .dir-tile--gold.is-in::before{transform:translateX(120%);transition:transform 1.4s cubic-bezier(.22,.61,.36,1) .6s}
+.js .dir-tile--photo .dir-tile__bg{scale:1.08}
+.js .dir-tile--photo.is-in .dir-tile__bg{scale:1}
+.js .dir-tile--photo.is-in:hover .dir-tile__bg{scale:1.06}
+@media (prefers-reduced-motion:reduce){.dir-tile--teal{animation:none}.dir-tile__line path{stroke-dashoffset:0!important;transition:none!important}.dir-tile--gold::before{display:none}}
+
+/* Business steps, phones only: each step slides over the previous one as you scroll */
+@media (max-width:720px){
+  .steps-card{overflow:clip}
+  .steps{display:block}
+  .steps .step{position:sticky;top:73px;border-radius:20px 20px 0 0;box-shadow:0 -14px 28px -10px #00000047;min-height:0}
+  .steps .step--1{background:var(--green-600)}
+  .steps .step--2{background:var(--primary)}
+  .steps .step--3{background:var(--gold)}
+  .steps .step--4{background:#0f3336}
+  .js .steps-card .step,.js .steps-card.is-in .step{opacity:1;transform:none;transition:none}
+}
+
+/* Logo tile: a big key, a shine sweeps over it, it shrinks to logo size, the wordmark slides out from behind it */
+.tile--logo{container-type:inline-size;position:relative;display:grid;place-items:center;background:var(--primary);overflow:hidden;isolation:isolate;cursor:pointer}
+.tile--logo::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/silk-card.webp) center/cover;opacity:.9}
+.logo-anim{--W:72cqw;--dx:calc(var(--W)*.4275);display:flex;width:var(--W);aspect-ratio:998/322.3}
+.logo-anim svg{display:block;height:100%;width:auto}
+.logo-anim__keybox{position:relative;z-index:2;height:100%;aspect-ratio:145/322.3;transform-origin:50% 50%;will-change:transform}
+.logo-anim__keybox svg{width:100%;height:100%}
+.logo-anim__keybox::after{content:"";position:absolute;inset:0;-webkit-mask:url(../img/logo-key-mask.svg) center/contain no-repeat;mask:url(../img/logo-key-mask.svg) center/contain no-repeat;background:linear-gradient(105deg,transparent 38%,#fff 50%,transparent 62%) 130% 0/260% 100% no-repeat;opacity:0}
+.logo-anim__wordbox{display:block;height:100%;aspect-ratio:853.37/322.3;overflow:hidden}
+.logo-anim__wordbox svg{width:100%;height:100%}
+.js .tile--logo:not(.is-in) .logo-anim__keybox{opacity:0}
+.js .tile--logo:not(.is-in) .logo-anim__wordbox svg{transform:translateX(-101%)}
+.js .tile--logo.is-in .logo-anim__keybox{animation:logoKey 2.4s linear both}
+.js .tile--logo.is-in .logo-anim__keybox::after{animation:logoShine .9s ease-in-out .55s both}
+.js .tile--logo.is-in .logo-anim__wordbox svg{animation:logoWord .9s cubic-bezier(.22,.61,.36,1) 2.2s both}
+@keyframes logoKey{
+  0%{opacity:0;transform:translateX(var(--dx)) scale(2)}
+  16%{opacity:1;transform:translateX(var(--dx)) scale(2.3)}
+  55%{opacity:1;transform:translateX(var(--dx)) scale(2.3);animation-timing-function:cubic-bezier(.65,0,.25,1)}
+  100%{opacity:1;transform:none}
+}
+@keyframes logoShine{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-30% 0}}
+@keyframes logoWord{from{transform:translateX(-101%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.js .tile--logo .logo-anim__keybox,.js .tile--logo .logo-anim__wordbox svg{animation:none!important;opacity:1!important;transform:none!important}.logo-anim__keybox::after{display:none}}
