@@ -1164,3 +1164,18 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 @media (max-width:720px){.tags .badge{font-size:16px;line-height:24px;padding-left:12px;padding-right:12px}}
 @media (max-width:360px){.tags .badge{font-size:15px}}
 .badge--realtors{text-align:center;text-wrap:balance;white-space:normal}
+
+/* Road: the gold line fills with scroll; each dot pops and sends out dark-green rings when the line reaches it */
+.road__line{background:#b48c5542}
+.road__line::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleY(var(--p,0));transform-origin:top;box-shadow:0 0 10px #b48c5588}
+.road__axis{position:relative}
+.road__axis::before,.road__axis::after{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;pointer-events:none;opacity:0}
+.road__axis::before{border:2px solid var(--primary)}
+.road__axis::after{background:#18484c40}
+.js .road__axis img{transform:scale(0)}
+.js .road__step.is-lit .road__axis img{animation:dotPop .9s cubic-bezier(.3,1.6,.5,1) both}
+.js .road__step.is-lit .road__axis::before{animation:dotRing 1.6s cubic-bezier(.22,.61,.36,1) .05s both}
+.js .road__step.is-lit .road__axis::after{animation:dotRing 1.6s cubic-bezier(.22,.61,.36,1) .35s both}
+@keyframes dotPop{0%{transform:scale(0)}55%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes dotRing{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(4.2)}}
+@media (prefers-reduced-motion:reduce){.js .road__axis img{transform:none!important;animation:none!important}.road__axis::before,.road__axis::after{display:none}.road__line::after{transform:scaleY(1)}}
