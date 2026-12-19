@@ -317,8 +317,6 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .js [data-reveal=rise].is-in{opacity:1;transform:none}
 .js .card[data-reveal=rise],.js .news-card[data-reveal=rise],.js .dir-card[data-reveal=rise],.js .tile[data-reveal=rise]{transform:translateX(-40px)}
 .js .card[data-reveal=rise].is-in,.js .news-card[data-reveal=rise].is-in,.js .dir-card[data-reveal=rise].is-in,.js .tile[data-reveal=rise].is-in{transform:none}
-.js .road__line{transform:scaleY(0);transition:transform 2.4s var(--ease)}
-.js .road.is-in .road__line{transform:scaleY(1)}
 .js .road__step [data-side=left]{opacity:0;transform:translateX(-48px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .road__step [data-side=right]{opacity:0;transform:translateX(48px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .road__step .road__axis img{transform:scale(0);transition:transform .5s var(--ease) .15s}
@@ -1158,3 +1156,18 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 }
 @keyframes logoWord{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-24%)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
 @media (prefers-reduced-motion:reduce){.js .tile--logo .logo-anim__key,.js .tile--logo .logo-anim__word{animation:none!important;opacity:1!important;clip-path:none!important;transform:none!important}}
+
+/* Road: the gold line fills with scroll; each dot pops and sends out a ring when the line reaches it */
+.road__line{background:#b48c5542}
+.road__line::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleY(var(--p,0));transform-origin:top;box-shadow:0 0 10px #b48c5588}
+.road__axis{position:relative}
+.road__axis::before,.road__axis::after{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;pointer-events:none;opacity:0}
+.road__axis::before{border:2px solid var(--gold)}
+.road__axis::after{background:#b48c5533}
+.js .road__axis img{transform:scale(0)}
+.js .road__step.is-lit .road__axis img{animation:dotPop .9s cubic-bezier(.3,1.6,.5,1) both}
+.js .road__step.is-lit .road__axis::before{animation:dotRing 1.6s cubic-bezier(.22,.61,.36,1) .05s both}
+.js .road__step.is-lit .road__axis::after{animation:dotRing 1.6s cubic-bezier(.22,.61,.36,1) .35s both}
+@keyframes dotPop{0%{transform:scale(0)}55%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes dotRing{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(4.2)}}
+@media (prefers-reduced-motion:reduce){.js .road__axis img{transform:none!important;animation:none!important}.road__axis::before,.road__axis::after{display:none}.road__line::after{transform:scaleY(1)}}

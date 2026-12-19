@@ -60,6 +60,25 @@
   }
 
 
+
+  // 3c. Road on the home page: the gold line fills with scroll, dots pop when the line reaches them.
+  const roadEl = document.querySelector('.road');
+  if (roadEl) {
+    const stepsR = [...roadEl.querySelectorAll('.road__step')];
+    if (reduced) { stepsR.forEach(s => s.classList.add('is-lit')); roadEl.style.setProperty('--p', 1); }
+    else {
+      let rafR = 0;
+      const upd = () => {
+        rafR = 0;
+        const r = roadEl.querySelector('.road__line').getBoundingClientRect(), y = innerHeight * 0.6;
+        roadEl.style.setProperty('--p', Math.max(0, Math.min(1, (y - r.top) / Math.max(1, r.height))).toFixed(4));
+        stepsR.forEach(s => { if (!s.classList.contains('is-lit') && s.querySelector('.road__axis').getBoundingClientRect().top < y) s.classList.add('is-lit'); });
+      };
+      addEventListener('scroll', () => { if (!rafR) rafR = requestAnimationFrame(upd); }, { passive: true });
+      addEventListener('resize', upd); upd();
+    }
+  }
+
   // 4. Gentle parallax on large photos (only on devices with a fine pointer).
   if (!reduced && matchMedia('(pointer: fine)').matches) {
     const items = [...document.querySelectorAll('.tile--work > img, .road__photo img')];
