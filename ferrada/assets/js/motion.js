@@ -27,6 +27,12 @@
     let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; resplit(); } });
   }
 
+
+  // Logo tile: tap/click replays the key animation.
+  document.querySelectorAll('.tile--logo').forEach(t => t.addEventListener('click', () => {
+    t.classList.remove('is-in'); void t.offsetWidth; requestAnimationFrame(() => t.classList.add('is-in'));
+  }));
+
   // 2. One observer for everything that enters once.
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return;

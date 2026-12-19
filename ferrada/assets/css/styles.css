@@ -1138,3 +1138,23 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .steps .step--4{background:#0f3336}
   .js .steps-card .step,.js .steps-card.is-in .step{opacity:1;transform:none;transition:none}
 }
+
+/* Logo tile: key spins big, shrinks to logo size, wordmark slides out from behind it */
+.tile--logo{container-type:inline-size;position:relative;display:grid;place-items:center;background:var(--primary);overflow:hidden;isolation:isolate;cursor:pointer}
+.tile--logo::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/silk-card.webp) center/cover;opacity:.9}
+.logo-anim{--W:72cqw;--dx:calc(var(--W)*.4275);display:flex;width:var(--W);aspect-ratio:998/322.3;perspective:900px}
+.logo-anim svg{display:block;height:100%;width:auto}
+.logo-anim__key{aspect-ratio:145/322.3;transform-origin:50% 50%;will-change:transform}
+.logo-anim__word{aspect-ratio:853.37/322.3}
+.js .tile--logo:not(.is-in) .logo-anim__key{opacity:0}
+.js .tile--logo:not(.is-in) .logo-anim__word{opacity:0;clip-path:inset(0 100% 0 0)}
+.js .tile--logo.is-in .logo-anim__key{animation:logoKey 2.6s linear both}
+.js .tile--logo.is-in .logo-anim__word{animation:logoWord .9s cubic-bezier(.22,.61,.36,1) 2.35s both}
+@keyframes logoKey{
+  0%{opacity:0;transform:translateX(var(--dx)) scale(1.4) rotateY(0)}
+  12%{opacity:1;transform:translateX(var(--dx)) scale(2.3) rotateY(110deg);animation-timing-function:cubic-bezier(.45,0,.35,1)}
+  60%{transform:translateX(var(--dx)) scale(2.3) rotateY(540deg);animation-timing-function:cubic-bezier(.6,0,.25,1)}
+  100%{opacity:1;transform:translateX(0) scale(1) rotateY(720deg)}
+}
+@keyframes logoWord{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-24%)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+@media (prefers-reduced-motion:reduce){.js .tile--logo .logo-anim__key,.js .tile--logo .logo-anim__word{animation:none!important;opacity:1!important;clip-path:none!important;transform:none!important}}
