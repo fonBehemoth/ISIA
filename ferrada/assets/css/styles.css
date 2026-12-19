@@ -1137,37 +1137,27 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .js .steps-card .step,.js .steps-card.is-in .step{opacity:1;transform:none;transition:none}
 }
 
-/* Logo tile: key spins big, shrinks to logo size, wordmark slides out from behind it */
+/* Logo tile: a big key, a shine sweeps over it, it shrinks to logo size, the wordmark slides out from behind it */
 .tile--logo{container-type:inline-size;position:relative;display:grid;place-items:center;background:var(--primary);overflow:hidden;isolation:isolate;cursor:pointer}
 .tile--logo::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/silk-card.webp) center/cover;opacity:.9}
-.logo-anim{--W:72cqw;--dx:calc(var(--W)*.4275);display:flex;width:var(--W);aspect-ratio:998/322.3;perspective:900px}
+.logo-anim{--W:72cqw;--dx:calc(var(--W)*.4275);display:flex;width:var(--W);aspect-ratio:998/322.3}
 .logo-anim svg{display:block;height:100%;width:auto}
-.logo-anim__key{aspect-ratio:145/322.3;transform-origin:50% 50%;will-change:transform}
-.logo-anim__word{aspect-ratio:853.37/322.3}
-.js .tile--logo:not(.is-in) .logo-anim__key{opacity:0}
-.js .tile--logo:not(.is-in) .logo-anim__word{opacity:0;clip-path:inset(0 100% 0 0)}
-.js .tile--logo.is-in .logo-anim__key{animation:logoKey 2.6s linear both}
-.js .tile--logo.is-in .logo-anim__word{animation:logoWord .9s cubic-bezier(.22,.61,.36,1) 2.35s both}
+.logo-anim__keybox{position:relative;z-index:2;height:100%;aspect-ratio:145/322.3;transform-origin:50% 50%;will-change:transform}
+.logo-anim__keybox svg{width:100%;height:100%}
+.logo-anim__keybox::after{content:"";position:absolute;inset:0;-webkit-mask:url(../img/logo-key-mask.svg) center/contain no-repeat;mask:url(../img/logo-key-mask.svg) center/contain no-repeat;background:linear-gradient(105deg,transparent 38%,#fff 50%,transparent 62%) 130% 0/260% 100% no-repeat;opacity:0}
+.logo-anim__wordbox{display:block;height:100%;aspect-ratio:853.37/322.3;overflow:hidden}
+.logo-anim__wordbox svg{width:100%;height:100%}
+.js .tile--logo:not(.is-in) .logo-anim__keybox{opacity:0}
+.js .tile--logo:not(.is-in) .logo-anim__wordbox svg{transform:translateX(-101%)}
+.js .tile--logo.is-in .logo-anim__keybox{animation:logoKey 2.4s linear both}
+.js .tile--logo.is-in .logo-anim__keybox::after{animation:logoShine .9s ease-in-out .55s both}
+.js .tile--logo.is-in .logo-anim__wordbox svg{animation:logoWord .9s cubic-bezier(.22,.61,.36,1) 2.2s both}
 @keyframes logoKey{
-  0%{opacity:0;transform:translateX(var(--dx)) scale(1.4) rotateY(0)}
-  12%{opacity:1;transform:translateX(var(--dx)) scale(2.3) rotateY(110deg);animation-timing-function:cubic-bezier(.45,0,.35,1)}
-  60%{transform:translateX(var(--dx)) scale(2.3) rotateY(540deg);animation-timing-function:cubic-bezier(.6,0,.25,1)}
-  100%{opacity:1;transform:translateX(0) scale(1) rotateY(720deg)}
+  0%{opacity:0;transform:translateX(var(--dx)) scale(2)}
+  16%{opacity:1;transform:translateX(var(--dx)) scale(2.3)}
+  55%{opacity:1;transform:translateX(var(--dx)) scale(2.3);animation-timing-function:cubic-bezier(.65,0,.25,1)}
+  100%{opacity:1;transform:none}
 }
-@keyframes logoWord{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-24%)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
-@media (prefers-reduced-motion:reduce){.js .tile--logo .logo-anim__key,.js .tile--logo .logo-anim__word{animation:none!important;opacity:1!important;clip-path:none!important;transform:none!important}}
-
-/* Road: the gold line fills with scroll; each dot pops and sends out a ring when the line reaches it */
-.road__line{background:#b48c5542}
-.road__line::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleY(var(--p,0));transform-origin:top;box-shadow:0 0 10px #b48c5588}
-.road__axis{position:relative}
-.road__axis::before,.road__axis::after{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;pointer-events:none;opacity:0}
-.road__axis::before{border:2px solid var(--gold)}
-.road__axis::after{background:#b48c5533}
-.js .road__axis img{transform:scale(0)}
-.js .road__step.is-lit .road__axis img{animation:dotPop .9s cubic-bezier(.3,1.6,.5,1) both}
-.js .road__step.is-lit .road__axis::before{animation:dotRing 1.6s cubic-bezier(.22,.61,.36,1) .05s both}
-.js .road__step.is-lit .road__axis::after{animation:dotRing 1.6s cubic-bezier(.22,.61,.36,1) .35s both}
-@keyframes dotPop{0%{transform:scale(0)}55%{transform:scale(1.45)}100%{transform:scale(1)}}
-@keyframes dotRing{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(4.2)}}
-@media (prefers-reduced-motion:reduce){.js .road__axis img{transform:none!important;animation:none!important}.road__axis::before,.road__axis::after{display:none}.road__line::after{transform:scaleY(1)}}
+@keyframes logoShine{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-30% 0}}
+@keyframes logoWord{from{transform:translateX(-101%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.js .tile--logo .logo-anim__keybox,.js .tile--logo .logo-anim__wordbox svg{animation:none!important;opacity:1!important;transform:none!important}.logo-anim__keybox::after{display:none}}
