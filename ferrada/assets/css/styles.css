@@ -1161,3 +1161,5 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 @keyframes logoShine{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-30% 0}}
 @keyframes logoWord{from{transform:translateX(-101%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.js .tile--logo .logo-anim__keybox,.js .tile--logo .logo-anim__wordbox svg{animation:none!important;opacity:1!important;transform:none!important}.logo-anim__keybox::after{display:none}}
+@media (max-width:720px){.tags .badge{font-size:16px;line-height:24px;padding-left:12px;padding-right:12px}}
+@media (max-width:360px){.tags .badge{font-size:15px}}
