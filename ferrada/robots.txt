@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin
+Disallow: /api/
+Disallow: /zoom-test
+Disallow: /zoom-test-catalog-noblur.html
+# Sitemap: https://DOMAIN/sitemap.xml  (add when the domain is known)
