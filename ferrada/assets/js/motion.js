@@ -53,6 +53,22 @@
     requestAnimationFrame(tick);
   }
 
+
+  // 3b. Business steps on phones: timeline fill + steps light up one by one.
+  const stepsEl = document.querySelector('.steps');
+  if (stepsEl && !reduced && matchMedia('(max-width: 720px)').matches) {
+    const lit = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('is-lit'); lit.unobserve(e.target); } }), { rootMargin: '0px 0px -30% 0px', threshold: 0 });
+    stepsEl.querySelectorAll('.step').forEach(n => lit.observe(n));
+    let raf2 = 0;
+    const fill = () => {
+      raf2 = 0;
+      const r = stepsEl.getBoundingClientRect(), line = innerHeight * 0.7;
+      stepsEl.style.setProperty('--p', Math.max(0, Math.min(1, (line - r.top) / r.height)).toFixed(3));
+    };
+    addEventListener('scroll', () => { if (!raf2) raf2 = requestAnimationFrame(fill); }, { passive: true });
+    fill();
+  } else if (stepsEl) { stepsEl.querySelectorAll('.step').forEach(n => n.classList.add('is-lit')); }
+
   // 4. Gentle parallax on large photos (only on devices with a fine pointer).
   if (!reduced && matchMedia('(pointer: fine)').matches) {
     const items = [...document.querySelectorAll('.tile--work > img, .road__photo img')];

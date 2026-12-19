@@ -1126,3 +1126,23 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .js .dir-tile--photo.is-in .dir-tile__bg{scale:1}
 .js .dir-tile--photo.is-in:hover .dir-tile__bg{scale:1.06}
 @media (prefers-reduced-motion:reduce){.dir-tile--teal{animation:none}.dir-tile__line path{stroke-dashoffset:0!important;transition:none!important}.dir-tile--gold::before{display:none}}
+
+/* Business steps, phones only: a gold timeline fills as you scroll, steps light up one by one */
+.steps-card__check{display:none}
+@media (max-width:720px){
+  .steps{position:relative}
+  .steps::before,.steps::after{content:"";position:absolute;left:10px;top:0;width:2px;z-index:3;pointer-events:none}
+  .steps::before{bottom:0;background:#ffffff2e}
+  .steps::after{height:calc(var(--p,0)*100%);background:var(--gold);box-shadow:0 0 8px #b58c5599}
+  .step--3::after,.step--3 .x{display:none}
+  .js .steps-card .step,.js .steps-card.is-in .step:not(.is-lit){opacity:.3;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:0s}
+  .js .steps-card .step.is-lit,.js .steps-card.is-in .step.is-lit{opacity:1;transform:none}
+  .js .steps-card .step__text,.js .steps-card .step__num{opacity:1}
+  .step__num{transition:color .5s var(--ease)}
+  .step:not(.step--3).is-lit .step__num{color:var(--gold)}
+  .steps-card__result{position:relative;display:flex;gap:16px;align-items:flex-start}
+  .steps-card__check{display:block;flex:none;margin-top:2px}
+  .steps-card__check path{stroke-dasharray:1;stroke-dashoffset:1}
+  .js .steps-card.is-in .steps-card__check path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.22,.61,.36,1) .3s}
+}
+@media (max-width:720px) and (prefers-reduced-motion:reduce){.steps-card__check path{stroke-dashoffset:0!important;transition:none!important}.steps::after{height:100%}}
