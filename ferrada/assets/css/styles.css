@@ -72,7 +72,7 @@ ul{margin:0;padding:0;list-style:none}
 /* Below the first screen the header turns translucent with a blur, so the page shows through. */
 .header.is-scrolled{background:rgb(247 246 243 / .72);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 .header__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px clamp(20px,5.42vw,104px)}
-.header__logo img{width:149px;height:48px}
+.header__logo img{width:174px;height:56px}
 .nav{display:flex;gap:clamp(20px,1.875vw,36px)}
 .nav a{position:relative;padding:10px 0 8px;font-size:18px;line-height:28px;white-space:nowrap}
 .cta-short{display:none}
@@ -441,7 +441,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 }
 @media (max-width:720px){
   .header__inner{padding:12px 20px}
-  .header__logo img{width:112px;height:36px}
+  .header__logo img{width:136px;height:44px}
   .hero{min-height:640px}
   .hero__text{top:auto;bottom:40px;transform:none;gap:32px}
   .hero__scenarios{flex-direction:column;gap:20px}
