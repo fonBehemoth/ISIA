@@ -36,7 +36,8 @@
   // 2. One observer for everything that enters once.
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return;
-    e.target.classList.add('is-in'); e.target.dataset.done = 1; io.unobserve(e.target);
+    if (e.target.classList.contains('is-in')) return;
+    e.target.classList.add('is-in'); e.target.dataset.done = 1; if (e.target.matches('[data-count]')) io.unobserve(e.target);
     // Drop the clip-path once the reveal is over: a leftover clip makes Firefox shake the hover zoom.
     if (e.target.matches('[data-reveal=image]')) setTimeout(() => e.target.classList.add('is-done'), 1000);
     if (e.target.matches('[data-count]')) countUp(e.target);
@@ -45,6 +46,14 @@
   const targets = '[data-reveal], [data-inview], .road, .road__step, [data-count]';
   if (reduced) document.querySelectorAll(targets).forEach(n => n.classList.add('is-in'));
   else document.querySelectorAll(targets).forEach(n => io.observe(n));
+  // Replay: once an element is back below the viewport (user scrolled up past it), reset it so it animates again on the next pass.
+  if (!reduced) {
+    const reset = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting || e.boundingClientRect.top < innerHeight || e.target.matches('[data-count]')) return;
+      e.target.classList.remove('is-in', 'is-done');
+    }), { rootMargin: '25% 0px 25% 0px', threshold: 0 });
+    document.querySelectorAll(targets).forEach(n => reset.observe(n));
+  }
 
   // Lazy photos start loading well before they scroll in (Firefox's own margin is tiny, so photos used to pop in late).
   if ('IntersectionObserver' in window) {
