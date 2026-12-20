@@ -333,7 +333,9 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .js .steps-card.is-in .step{transform:none;z-index:calc(1 + var(--i,0));box-shadow:-28px 0 40px -12px #0000}
   .js .steps-card .step__text,.js .steps-card .step__num{opacity:0;transition:opacity .6s var(--ease) calc(1.1s + var(--i,0)*80ms)}
   .js .steps-card.is-in .step__text,.js .steps-card.is-in .step__num{opacity:1}
-  .js .step__band,.js .steps-card.is-in .step__band{transform:none;opacity:1;transition:none}
+  /* bands ride inside their step (same slide) and fade in over the same 1.3s window */
+  .js .step__band{transform:none;opacity:0;transition:opacity 1.3s cubic-bezier(.65,0,.25,1) .15s}
+  .js .steps-card.is-in .step__band{transform:none;opacity:1}
 }
 @media (prefers-reduced-motion:reduce){
   .js .reveal-line>span,.js [data-reveal],.js [data-reveal] img,.js .road__line,.js .road__step *,.js .step__band,.js .steps-card .step,.js .steps-card .step *,.bslider__slide img{transform:none!important;opacity:1!important;clip-path:none!important;transition:none!important}
@@ -1140,6 +1142,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 /* Logo tile: a big key, a shine sweeps over it, it shrinks to logo size, the wordmark slides out from behind it */
 .tile--logo{container-type:inline-size;position:relative;display:grid;place-items:center;background:var(--primary);overflow:hidden;isolation:isolate;cursor:pointer}
 .tile--logo::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 50%,#0d2b2dbf 0%,#0d2b2d73 55%,#0d2b2d26 100%),url(../img/logo-tile-bg.webp) 50% 50%/cover}
+.tile--logo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 35%,#0009);pointer-events:none}
 .logo-anim{--W:72cqw;--dx:calc(var(--W)*.4275);display:flex;width:var(--W);aspect-ratio:998/322.3}
 .logo-anim svg{display:block;height:100%;width:auto}
 .logo-anim__keybox{position:relative;z-index:2;height:100%;aspect-ratio:145/322.3;transform-origin:50% 50%;will-change:transform}
