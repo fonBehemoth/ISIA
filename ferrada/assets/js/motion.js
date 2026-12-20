@@ -33,6 +33,25 @@
     t.classList.remove('is-in'); void t.offsetWidth; requestAnimationFrame(() => t.classList.add('is-in'));
   }));
 
+
+  // Hero text: a light translucent plate under every single word (not one panel behind the block).
+  document.querySelectorAll('.hero__title, .hero__scenarios p').forEach(el => {
+    const walk = n => {
+      [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(' '));
+            else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.appendChild(s); }
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+      });
+    };
+    walk(el);
+  });
+
   // 2. One observer for everything that enters once.
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return;
