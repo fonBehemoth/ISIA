@@ -1159,7 +1159,9 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 
 /* Logo tile: a big key, a shine sweeps over it, it shrinks to logo size, the wordmark slides out from behind it */
 .tile--logo{container-type:inline-size;position:relative;display:grid;place-items:center;background:var(--primary);overflow:hidden;isolation:isolate;cursor:pointer}
-.tile__bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none}
+.tile__bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+/* black sky of the video becomes the deep green of the book tile next to it; bright parts (earth, stars) stay as they are */
+.tile--logo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#174448,#0c2a2d);mix-blend-mode:lighten;pointer-events:none}
 .tile--logo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 35%,#0009);pointer-events:none}
 .logo-anim{--W:72cqw;--dx:calc(var(--W)*.4129);display:flex;width:var(--W);aspect-ratio:53.99/17.42}
 .logo-anim svg{display:block;height:100%;width:auto}
