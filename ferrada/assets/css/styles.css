@@ -350,6 +350,9 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .js .step__band{clip-path:none;transition:none}
   .js .step--2 .step__band,.js .step--4 .step__band{opacity:1;transition:opacity .5s ease 2.35s}
   .js .steps-card.is-in .step--2 .step__band{opacity:0}
+  /* in the design 02/04 have no fill of their own; once everyone is home they go transparent so the rounded foot of the gold band is not cut by 02 */
+  .js .steps-card .step--2,.js .steps-card .step--4{transition:background-color 0s linear 2.75s,box-shadow .6s ease 2.7s}
+  .js .steps-card.is-in .step--2,.js .steps-card.is-in .step--4{background-color:transparent}
   .js .steps-card.is-in .step--4 .step__band{opacity:0;transition-delay:2.7s}
 }
 @media (prefers-reduced-motion:reduce){
