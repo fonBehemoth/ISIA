@@ -267,6 +267,7 @@ ul{margin:0;padding:0;list-style:none}
 
 /* Contact */
 .contact{position:relative;isolation:isolate;background:#18484c;color:#fff;padding:0 var(--section-x);display:flex;gap:clamp(40px,6.25vw,120px);align-items:center;overflow:hidden}
+.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 40%,#000a);pointer-events:none}
 .contact__info{flex:1;min-width:0;display:flex;flex-direction:column;gap:32px;padding:64px 0}
 .contact__info .h1{max-width:425px}
 .contact__info .lead{color:var(--on-dark-secondary);max-width:900px}
