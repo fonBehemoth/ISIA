@@ -327,17 +327,22 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .js .steps-card.is-in .step__band{transform:none;opacity:1}
 .js .steps-card .step{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(.35s + var(--i,0)*120ms)}
 .js .steps-card.is-in .step{opacity:1;transform:none}
+@property --e{syntax:'<number>';inherits:true;initial-value:0}
+@property --g{syntax:'<number>';inherits:true;initial-value:0}
 @media (min-width:1201px){
   .step--2,.step--4{background:var(--primary)}
   /* all four start stacked under card 01 and slide right to their places; the first card stays on top until they are out */
-  .js .steps-card .step{opacity:1;transform:translateX(calc(-100% * var(--i,0)));z-index:var(--i,0);box-shadow:-28px 0 40px -12px #0000004d;transition:transform 1.3s cubic-bezier(.65,0,.25,1) .15s,z-index 0s 1.45s,box-shadow .6s ease 1.45s}
-  .js .steps-card .step--1{z-index:10}
-  .js .steps-card.is-in .step{transform:none;z-index:calc(1 + var(--i,0));box-shadow:-28px 0 40px -12px #0000}
+  .js .steps-card .step{opacity:1;transform:translateX(calc(-100% * var(--i,0) * (1 - var(--e))));z-index:calc(10 - var(--i,0));box-shadow:-28px 0 40px -12px #0000004d;transition:z-index 0s 1.45s,box-shadow .6s ease 1.45s}
+  .js .steps-card.is-in .step{transform:translateX(calc(-100% * var(--i,0) * (1 - var(--e))));z-index:calc(1 + var(--i,0));box-shadow:-28px 0 40px -12px #0000}
+  .js .steps-card{--e:0;--g:0;transition:--e 1.3s cubic-bezier(.65,0,.25,1) .15s,--g .45s cubic-bezier(.3,.6,.4,1) 1.45s}
+  .js .steps-card.is-in{--e:1;--g:1}
   .js .steps-card .step__text,.js .steps-card .step__num{opacity:0;transition:opacity .6s var(--ease) calc(1.1s + var(--i,0)*80ms)}
   .js .steps-card.is-in .step__text,.js .steps-card.is-in .step__num{opacity:1}
-  /* bands ride inside their step (same slide) and fade in over the same 1.3s window */
-  .js .step__band{transform:none;opacity:1;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.65,0,.25,1) .15s}
+  /* band 1 grows up out of card 01; band 3 is revealed from the right edge of card 02 in step with card 03 sliding out (39.8% = its left edge once card 03 is home), then finishes drawing over card 02 */
+  .js .step__band{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.65,0,.25,1) .15s}
   .js .steps-card.is-in .step__band{clip-path:inset(0)}
+  .js .step--3 .step__band{clip-path:inset(0 0 0 calc((100% - var(--e) * 60.2%) * (1 - var(--g))));transition:none}
+  .js .steps-card.is-in .step--3 .step__band{clip-path:inset(0 0 0 calc((100% - var(--e) * 60.2%) * (1 - var(--g))))}
 }
 @media (prefers-reduced-motion:reduce){
   .js .reveal-line>span,.js [data-reveal],.js [data-reveal] img,.js .road__line,.js .road__step *,.js .step__band,.js .steps-card .step,.js .steps-card .step *,.bslider__slide img{transform:none!important;opacity:1!important;clip-path:none!important;transition:none!important}
