@@ -327,6 +327,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .js .steps-card.is-in .step__band{transform:none;opacity:1}
 .js .steps-card .step{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(.35s + var(--i,0)*120ms)}
 .js .steps-card.is-in .step{opacity:1;transform:none}
+@property --z{syntax:'<number>';inherits:true;initial-value:0}
 @property --a{syntax:'<number>';inherits:true;initial-value:0}
 @property --b{syntax:'<number>';inherits:true;initial-value:0}
 @property --c{syntax:'<number>';inherits:true;initial-value:0}
@@ -334,22 +335,22 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 @media (min-width:1201px){
   .step--2,.step--4{background:var(--primary)}
   /* all four start stacked under card 01 and slide right to their places; the first card stays on top until they are out */
-  .js .steps-card .step{opacity:1;transform:translateX(calc(-100% * var(--i,0) * (1 - var(--k,1))));z-index:calc(10 - var(--i,0));box-shadow:-28px 0 40px -12px #0000004d;transition:z-index 0s 2.1s,box-shadow .6s ease 2.1s}
-  .js .steps-card.is-in .step{transform:translateX(calc(-100% * var(--i,0) * (1 - var(--k,1))));z-index:calc(1 + var(--i,0));box-shadow:-28px 0 40px -12px #0000}
+  .js .steps-card .step{opacity:1;transform:translateX(calc(-100% * var(--i,0) * (1 - var(--k,1))));z-index:calc(10 - var(--i,0));box-shadow:-28px 0 40px -12px #0000004d;transition:box-shadow .6s ease 2.7s}
+  .js .steps-card.is-in .step{transform:translateX(calc(-100% * var(--i,0) * (1 - var(--k,1))));box-shadow:-28px 0 40px -12px #0000}
   /* cascade, every card travels together with its diagonal band as one piece: 01 comes in, 02 leaves from under 01, 03 from under 02, 04 from under 03 */
-  .js .steps-card{--z:0;--a:0;--b:0;--c:0;transition:--z .8s cubic-bezier(.65,0,.25,1) .15s,--a 1s cubic-bezier(.65,0,.25,1) .75s,--b 1s cubic-bezier(.65,0,.25,1) 1.1s,--c 1s cubic-bezier(.65,0,.25,1) 1.45s}
+  .js .steps-card{--z:0;--a:0;--b:0;--c:0;transition:--z .8s cubic-bezier(.45,0,.2,1) .15s,--a 1s cubic-bezier(.45,0,.2,1) 1s,--b 1s cubic-bezier(.45,0,.2,1) 1.35s,--c 1s cubic-bezier(.45,0,.2,1) 1.7s}
   .js .steps-card.is-in{--z:1;--a:1;--b:1;--c:1}
   .js .step--1{--k:1}.js .step--2{--k:var(--a)}.js .step--3{--k:var(--b)}.js .step--4{--k:var(--c)}
   .js .steps-card .step--1,.js .steps-card.is-in .step--1{transform:translateX(calc(-135% * (1 - var(--z))))}
   .js .steps-card .step:not(.step--1){opacity:calc(min(1, var(--k) * 60))}
   .js .steps-card.is-in .step:not(.step--1){opacity:calc(min(1, var(--k) * 60))}
-  .js .steps-card .step__text,.js .steps-card .step__num{opacity:0;transition:opacity .6s var(--ease) calc(.85s + var(--i,0)*.33s)}
+  .js .steps-card .step__text,.js .steps-card .step__num{opacity:0;transition:opacity .6s var(--ease) calc(1.05s + var(--i,0)*.35s)}
   .js .steps-card.is-in .step__text,.js .steps-card.is-in .step__num{opacity:1}
   /* bands 02/04 (same colour as the card) travel with their cards and hide the later ribbon until it is out; they dissolve once the card is home */
   .js .step__band{clip-path:none;transition:none}
-  .js .step--2 .step__band,.js .step--4 .step__band{opacity:1;transition:opacity .5s ease 2.1s}
+  .js .step--2 .step__band,.js .step--4 .step__band{opacity:1;transition:opacity .5s ease 2.35s}
   .js .steps-card.is-in .step--2 .step__band{opacity:0}
-  .js .steps-card.is-in .step--4 .step__band{opacity:0;transition-delay:2.45s}
+  .js .steps-card.is-in .step--4 .step__band{opacity:0;transition-delay:2.7s}
 }
 @media (prefers-reduced-motion:reduce){
   .js .reveal-line>span,.js [data-reveal],.js [data-reveal] img,.js .road__line,.js .road__step *,.js .step__band,.js .steps-card .step,.js .steps-card .step *,.bslider__slide img{transform:none!important;opacity:1!important;clip-path:none!important;transition:none!important}
