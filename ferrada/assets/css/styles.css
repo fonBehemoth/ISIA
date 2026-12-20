@@ -362,7 +362,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 /* Footer */
 .footer{color:#fff;margin-top:64px}
 .footer__skyline{display:block;width:100%;height:auto;margin-bottom:-1px}
-.footer__inner{background:var(--primary);padding:0 104px 12px;display:flex;flex-direction:column;gap:24px}
+.footer__inner{background:linear-gradient(var(--primary) 18%,#0c2a2c 100%);padding:0 104px 12px;display:flex;flex-direction:column;gap:24px}
 .footer h3{font-weight:300;font-size:16px;line-height:22px;color:var(--gold)}
 .footer__main{display:flex;gap:80px;padding-top:24px}
 .footer__brand{flex:0 1 560px;display:flex;flex-direction:column;gap:24px}
@@ -1139,7 +1139,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 
 /* Logo tile: a big key, a shine sweeps over it, it shrinks to logo size, the wordmark slides out from behind it */
 .tile--logo{container-type:inline-size;position:relative;display:grid;place-items:center;background:var(--primary);overflow:hidden;isolation:isolate;cursor:pointer}
-.tile--logo::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/silk-card.webp) center/cover;opacity:.9}
+.tile--logo::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 50%,#0d2b2dbf 0%,#0d2b2d73 55%,#0d2b2d26 100%),url(../img/logo-tile-bg.webp) 50% 50%/cover}
 .logo-anim{--W:72cqw;--dx:calc(var(--W)*.4275);display:flex;width:var(--W);aspect-ratio:998/322.3}
 .logo-anim svg{display:block;height:100%;width:auto}
 .logo-anim__keybox{position:relative;z-index:2;height:100%;aspect-ratio:145/322.3;transform-origin:50% 50%;will-change:transform}
@@ -1179,3 +1179,10 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 @keyframes dotPop{0%{transform:scale(0)}55%{transform:scale(1.45)}100%{transform:scale(1)}}
 @keyframes dotRing{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(4.2)}}
 @media (prefers-reduced-motion:reduce){.js .road__axis img{transform:none!important;animation:none!important}.road__axis::before,.road__axis::after{display:none}.road__line::after{transform:scaleY(1)}}
+
+/* Hero text: soft shadow under every word, not a panel behind the block */
+.hero__text{filter:none}
+.hero__title,.scenario__body,.hero__text .btn-wrap{text-shadow:0 1px 3px #0d292b73,0 2px 18px #0d292b8c}
+.hero__scenarios .eyebrow,.hero__scenarios p{text-shadow:0 1px 3px #0d292b73,0 2px 16px #0d292b8c}
+/* "How we work" head: left aligned on phones */
+@media (max-width:720px){.how .section-head--center{align-items:flex-start;text-align:left}.how .section-head--center .section-head__title{align-items:flex-start}.how .section-head--center .lead{text-align:left}}
