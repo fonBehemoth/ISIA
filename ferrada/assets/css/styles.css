@@ -337,6 +337,9 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   /* bands ride inside their step (same slide) and fade in over the same 1.3s window */
   .js .step__band{transform:none;opacity:1;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.65,0,.25,1) .15s}
   .js .steps-card.is-in .step__band{clip-path:inset(0)}
+  /* while card 03 slides out from under card 02, its band must also stay hidden above card 02 (as if the column were one piece); the cover fades at the end */
+  .js .step--2::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:390px;background:var(--primary);opacity:1;pointer-events:none;transition:opacity .5s ease 1s}
+  .js .steps-card.is-in .step--2::before{opacity:0}
 }
 @media (prefers-reduced-motion:reduce){
   .js .reveal-line>span,.js [data-reveal],.js [data-reveal] img,.js .road__line,.js .road__step *,.js .step__band,.js .steps-card .step,.js .steps-card .step *,.bslider__slide img{transform:none!important;opacity:1!important;clip-path:none!important;transition:none!important}
