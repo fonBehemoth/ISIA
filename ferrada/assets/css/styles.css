@@ -1183,3 +1183,9 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 /* "How we work" head: left aligned on phones */
 @media (max-width:720px){.how .section-head--center{align-items:flex-start;text-align:left}.how .section-head--center .section-head__title{align-items:flex-start}.how .section-head--center .lead{text-align:left}}
 
+
+/* Home: the hero video stays put, the page slides over it like a curtain; its lower part is darkened */
+.hero{position:sticky;top:73px;z-index:0}
+.hero__overlay{background:linear-gradient(0deg,#0d292bd9 0%,#0d292b00 48%),linear-gradient(-90deg,#0d292b00 0%,#0d292b66 88.5%)}
+.hero::after{content:"";position:absolute;inset:0;background:#0d292b;opacity:var(--dim,0);pointer-events:none}
+.page-over{position:relative;z-index:1;background:var(--bg-page)}

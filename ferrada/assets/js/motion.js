@@ -34,6 +34,15 @@
   }));
 
 
+
+  // Home hero: darken the pinned video a little as the page slides over it.
+  const heroEl = document.querySelector('.hero');
+  if (heroEl && !reduced) {
+    let rafH = 0;
+    const dim = () => { rafH = 0; heroEl.style.setProperty('--dim', Math.min(.55, Math.max(0, scrollY / heroEl.offsetHeight) * .6).toFixed(3)); };
+    addEventListener('scroll', () => { if (!rafH) rafH = requestAnimationFrame(dim); }, { passive: true }); dim();
+  }
+
   // 2. One observer for everything that enters once.
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return;
