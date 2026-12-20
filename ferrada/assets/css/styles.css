@@ -1161,12 +1161,12 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .tile--logo{container-type:inline-size;position:relative;display:grid;place-items:center;background:var(--primary);overflow:hidden;isolation:isolate;cursor:pointer}
 .tile--logo::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 50%,#0d2b2dbf 0%,#0d2b2d73 55%,#0d2b2d26 100%),url(../img/logo-tile-bg.webp) 50% 50%/cover}
 .tile--logo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 35%,#0009);pointer-events:none}
-.logo-anim{--W:72cqw;--dx:calc(var(--W)*.4275);display:flex;width:var(--W);aspect-ratio:998/322.3}
+.logo-anim{--W:72cqw;--dx:calc(var(--W)*.4129);display:flex;width:var(--W);aspect-ratio:53.99/17.42}
 .logo-anim svg{display:block;height:100%;width:auto}
-.logo-anim__keybox{position:relative;z-index:2;height:100%;aspect-ratio:145/322.3;transform-origin:50% 50%;will-change:transform}
+.logo-anim__keybox{position:relative;z-index:2;height:100%;aspect-ratio:9.4/17.42;transform-origin:50% 50%;will-change:transform}
 .logo-anim__keybox svg{width:100%;height:100%}
 .logo-anim__keybox::after{content:"";position:absolute;inset:0;-webkit-mask:url(../img/logo-key-mask.svg) center/contain no-repeat;mask:url(../img/logo-key-mask.svg) center/contain no-repeat;background:linear-gradient(105deg,transparent 38%,#fff 50%,transparent 62%) 130% 0/260% 100% no-repeat;opacity:0}
-.logo-anim__wordbox{display:block;height:100%;aspect-ratio:853.37/322.3;overflow:hidden}
+.logo-anim__wordbox{display:block;height:100%;aspect-ratio:44.59/17.42;overflow:hidden}
 .logo-anim__wordbox svg{width:100%;height:100%}
 .js .tile--logo:not(.is-in) .logo-anim__keybox{opacity:0}
 .js .tile--logo:not(.is-in) .logo-anim__wordbox svg{transform:translateX(-101%)}
@@ -1208,5 +1208,5 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 /* Home: the hero video stays put, the page slides over it like a curtain; its lower part is darkened */
 .hero{position:sticky;top:73px;z-index:0}
 .hero__overlay{background:linear-gradient(0deg,#0d292bd9 0%,#0d292b00 48%),linear-gradient(-90deg,#0d292b00 0%,#0d292b66 88.5%)}
-.hero::after{content:"";position:absolute;inset:0;background:#0d292b;opacity:var(--dim,0);pointer-events:none}
+.hero__overlay::after{content:"";position:absolute;inset:0;background:#0d292b;opacity:var(--dim,0);pointer-events:none}
 .page-over{position:relative;z-index:1;background:var(--bg-page)}
