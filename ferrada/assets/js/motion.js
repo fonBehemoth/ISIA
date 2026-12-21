@@ -21,12 +21,12 @@
     el.setAttribute('aria-label', text);
     addMarks(el);
   }
-  // A quoted heading gets serif quote marks inside its first and last line, so they ride with the line reveal.
+  // A quoted heading opens with a gold direct-speech dash inside its first line, so it rides with the line reveal (client chose the dash over quote marks).
   function addMarks(el) {
     if (!el.classList.contains('quote') || el.querySelector('.qm')) return;
     const mk = (c, t) => Object.assign(document.createElement('span'), { className: 'qm qm--' + c, textContent: t, ariaHidden: 'true' });
-    const first = el.querySelector('.reveal-line > span') || el, last = [...el.querySelectorAll('.reveal-line > span')].at(-1) || el;
-    first.prepend(mk('open', '“')); last.append(mk('close', '”'));
+    const first = el.querySelector('.reveal-line > span') || el;
+    first.prepend(mk('dash', '—'));
   }
   const headings = [...document.querySelectorAll('[data-reveal=lines]')];
   const resplit = () => headings.forEach(h => { if (!h.dataset.text) h.dataset.text = h.textContent; else h.textContent = h.dataset.text; splitLines(h); if (h.dataset.done) h.classList.add('is-in'); });
