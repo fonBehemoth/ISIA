@@ -495,6 +495,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .form-card{padding:32px 20px;margin:0 calc(-1*var(--section-x))}
   /* mobile: the white form sits right on the gold line; no wide dark band under it */
   .contact{padding-bottom:22px}
+  .contact .gold-line--bottom::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:#18484c}
   .messengers .m-lead span{display:none}
 }
 
