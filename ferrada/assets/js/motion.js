@@ -83,6 +83,20 @@
     document.querySelectorAll(targets).forEach(n => reset.observe(n));
   }
 
+  // Safety net: after scrolling stops (and on load / tab return), anything on screen that missed its entrance is shown,
+  // so a lost observer callback can never leave a photo or heading invisible.
+  if (!reduced) {
+    let tSafe = 0;
+    const sweep = () => document.querySelectorAll(targets).forEach(n => {
+      if (n.classList.contains('is-in') || n.matches('[data-count]')) return;
+      const r = n.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) { n.classList.add('is-in'); n.dataset.done = 1; if (n.matches('[data-reveal=image]')) setTimeout(() => n.classList.add('is-done'), 1000); }
+    });
+    addEventListener('scroll', () => { clearTimeout(tSafe); tSafe = setTimeout(sweep, 250); }, { passive: true });
+    addEventListener('load', () => setTimeout(sweep, 300));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(sweep, 100); });
+  }
+
   // Lazy photos start loading well before they scroll in (Firefox's own margin is tiny, so photos used to pop in late).
   if ('IntersectionObserver' in window) {
     const pre = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.loading = 'eager'; pre.unobserve(e.target); } }), { rootMargin: '1500px 0px' });
