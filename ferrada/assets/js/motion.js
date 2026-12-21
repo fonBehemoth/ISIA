@@ -19,14 +19,32 @@
       outer.append(inner); el.append(outer);
     });
     el.setAttribute('aria-label', text);
+    addMarks(el);
+  }
+  // A quoted heading gets serif quote marks inside its first and last line, so they ride with the line reveal.
+  function addMarks(el) {
+    if (!el.classList.contains('quote') || el.querySelector('.qm')) return;
+    const mk = (c, t) => Object.assign(document.createElement('span'), { className: 'qm qm--' + c, textContent: t, ariaHidden: 'true' });
+    const first = el.querySelector('.reveal-line > span') || el, last = [...el.querySelectorAll('.reveal-line > span')].at(-1) || el;
+    first.prepend(mk('open', '“')); last.append(mk('close', '”'));
   }
   const headings = [...document.querySelectorAll('[data-reveal=lines]')];
   const resplit = () => headings.forEach(h => { if (!h.dataset.text) h.dataset.text = h.textContent; else h.textContent = h.dataset.text; splitLines(h); if (h.dataset.done) h.classList.add('is-in'); });
+  if (reduced) headings.forEach(addMarks);
   if (!reduced) {
     (document.fonts?.ready || Promise.resolve()).then(resplit);
     let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; resplit(); } });
   }
 
+
+  // Logo tile video: plays once and rests on the Earth frame (data-stop-at, seconds); reduced motion shows that frame at once.
+  document.querySelectorAll('video[data-stop-at]').forEach(v => {
+    const at = +v.dataset.stopAt;
+    const hold = () => { if (v.currentTime >= at) { v.pause(); v.currentTime = at; } };
+    v.addEventListener('timeupdate', hold);
+    if (reduced) { v.removeAttribute('autoplay'); v.pause(); v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, { once: true }); }
+    v.closest('.tile--logo')?.addEventListener('click', () => { if (!reduced) { v.currentTime = 0; v.play(); } });
+  });
 
   // Logo tile: tap/click replays the key animation.
   document.querySelectorAll('.tile--logo').forEach(t => t.addEventListener('click', () => {
