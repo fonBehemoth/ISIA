@@ -1243,7 +1243,7 @@ img.is-broken{visibility:hidden}
 /* Founder phrase is her own words: italic, brand gold, decorative serif quote marks */
 .quote{color:var(--gold);font-style:italic;font-synthesis:style}
 .qm{font-family:Georgia,"Times New Roman",serif;font-style:normal;font-weight:400;color:var(--gold);font-size:1.5em;line-height:0;vertical-align:-.12em}
-.qm--open{margin-right:.06em}.qm--close{margin-left:.04em}
+.qm--open{margin-right:.14em}.qm--close{margin-left:.2em}
 /* Business scenarios: more air between the icon and the text */
 .bscen .office{grid-template-rows:auto auto auto;padding-left:28px}.bscen .office__icon{margin-bottom:28px}
 @media (max-width:1200px){.bscen .office__icon{margin-bottom:24px}}
