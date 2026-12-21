@@ -4,6 +4,11 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // A photo that fails to load hides itself; its frame shows brand green with the logo instead of a broken-image icon.
+  const broken = img => { img.classList.add('is-broken'); img.parentElement?.classList.add('no-photo'); };
+  addEventListener('error', e => { if (e.target.tagName === 'IMG') broken(e.target); }, true);
+  $$('img').forEach(img => { if (img.complete && img.getAttribute('src') && !img.naturalWidth) broken(img); });
+
   // Header stays in place (sticky); the client did not want it to slide away on scroll.
   const headerEl = $('.header');
   if (headerEl) {
@@ -131,14 +136,14 @@
         status.textContent = T('Демо-версія сайту: заявки поки не надсилаються. Зателефонуйте нам або напишіть у Telegram.');
         return;
       }
-      btn.disabled = true; status.textContent = T('Надсилаємо…');
+      btn.disabled = true; btn.setAttribute('aria-busy', 'true'); status.textContent = T('Надсилаємо…');
       try {
         const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
         if (!res.ok) throw new Error(res.status);
         form.reset(); if (success()) return; status.classList.add('ok'); status.textContent = T('Дякуємо! Ми зв’яжемося з вами найближчим часом.');
       } catch {
         status.classList.add('err'); status.textContent = T('Не вдалося надіслати заявку. Зателефонуйте нам або напишіть у Telegram.');
-      } finally { btn.disabled = false; document.dispatchEvent(new Event('ferrada:sent')); }
+      } finally { btn.disabled = false; btn.removeAttribute('aria-busy'); document.dispatchEvent(new Event('ferrada:sent')); }
     });
   });
 
