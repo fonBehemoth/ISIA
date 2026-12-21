@@ -493,6 +493,8 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .cards{grid-template-columns:1fr}
   .tabs{gap:24px}
   .form-card{padding:32px 20px;margin:0 calc(-1*var(--section-x))}
+  /* mobile: the white form sits right on the gold line; no wide dark band under it */
+  .contact{padding-bottom:22px}
   .messengers .m-lead span{display:none}
 }
 
