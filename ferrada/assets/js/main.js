@@ -38,7 +38,7 @@
   // Property slider: crossfade with progress bars, autoplay pauses on hover/focus and when off-screen.
   $$('[data-slider]').forEach(root => {
     const slides = $$('.pslider__slide', root), bars = $('.progress', root);
-    const ms = 6000; root.style.setProperty('--slide-ms', ms + 'ms');
+    const ms = 3600; // 40% faster than the first 6 s, client's request root.style.setProperty('--slide-ms', ms + 'ms');
     let i = 0, visible = false;
     slides.forEach((_, n) => {
       const b = document.createElement('button');
