@@ -540,7 +540,6 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
   .about-hero__text{gap:32px}
   .offices{gap:8px;flex-wrap:nowrap}
   .office{min-width:0;padding-left:12px}
-  .about-hero .office{padding:12px;border:1px solid var(--gold)}
   .about-hero .office__icon{margin-top:0}
   .office__icon{width:40px;height:40px;margin-bottom:12px}
   .office__city{font-size:14px}
@@ -1262,3 +1261,8 @@ img.is-broken{visibility:hidden}
 /* Founder quote in Literata Italic (client 2026-12-22) */
 .quote{font-family:"Literata",Georgia,serif;font-weight:500;font-style:italic;font-synthesis:none;letter-spacing:-.01em}
 .quote .qm{font-family:inherit;font-style:italic}
+
+/* About offices (client 2026-12-22): no boxes on mobile, more air between icon and city */
+.office{grid-template-rows:auto auto auto}
+.about-hero .office__icon{margin-bottom:24px}
+@media (max-width:720px){.about-hero .office{padding-left:12px;border-left:2px solid var(--gold)}.about-hero .office__icon{margin-bottom:16px}}
