@@ -33,6 +33,7 @@
   if (reduced) headings.forEach(addMarks);
   if (!reduced) {
     (document.fonts?.ready || Promise.resolve()).then(resplit);
+    if (document.querySelector('.quote') && document.fonts?.load) document.fonts.load('italic 500 1em Literata').then(resplit, () => {});
     let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; resplit(); } });
   }
 
