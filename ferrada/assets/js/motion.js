@@ -4,18 +4,29 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 1. Split headings into visual lines, so each line slides up from its own mask.
+  // Words inside <em class="accent"> keep their accent styling after the split.
   function splitLines(el) {
     const text = el.textContent.trim().replace(/\s+/g, ' ');
-    const words = text.split(' ');
+    const words = [...el.childNodes].flatMap(n => {
+      const cls = n.nodeType === 1 && n.matches('.accent') ? 'accent' : '';
+      return (n.textContent.match(/\s+|\S+/g) || []).map(t => ({ t: t.trim() ? t : ' ', cls }));
+    });
+    const piece = w => { const s = document.createElement('span'); s.textContent = w.t; if (w.cls) s.className = w.cls; return s; };
     el.textContent = '';
-    const spans = words.map(w => { const s = document.createElement('span'); s.textContent = w + ' '; s.style.display = 'inline'; el.append(s); return s; });
+    const spans = words.map(w => { const s = piece(w); el.append(s); return s; });
     const lines = [];
-    let top = null;
-    spans.forEach(s => { const t = s.offsetTop; if (t !== top) { lines.push([]); top = t; } lines.at(-1).push(s.textContent); });
+    let bottom = null;
+    spans.forEach((s, i) => {
+      if (words[i].t === ' ') { lines.at(-1)?.push(words[i]); return; }
+      const r = s.getBoundingClientRect();
+      if (bottom === null || r.top > bottom - r.height / 3) { lines.push([]); bottom = r.bottom; }
+      lines.at(-1).push(words[i]);
+    });
     el.textContent = '';
     lines.forEach((ws, i) => {
+      while (ws.at(-1)?.t === ' ') ws.pop();
       const outer = document.createElement('span'); outer.className = 'reveal-line'; outer.style.setProperty('--i', i);
-      const inner = document.createElement('span'); inner.textContent = ws.join('').trimEnd();
+      const inner = document.createElement('span'); inner.append(...ws.map(w => w.cls ? piece(w) : w.t));
       outer.append(inner); el.append(outer);
     });
     el.setAttribute('aria-label', text);
@@ -29,11 +40,13 @@
     first.prepend(mk('dash', '—'));
   }
   const headings = [...document.querySelectorAll('[data-reveal=lines]')];
-  const resplit = () => headings.forEach(h => { if (!h.dataset.text) h.dataset.text = h.textContent; else h.textContent = h.dataset.text; splitLines(h); if (h.dataset.done) h.classList.add('is-in'); });
+  const sources = new Map();
+  const resplit = () => headings.forEach(h => { if (!sources.has(h)) sources.set(h, h.innerHTML); else h.innerHTML = sources.get(h); splitLines(h); if (h.dataset.done) h.classList.add('is-in'); });
   if (reduced) headings.forEach(addMarks);
   if (!reduced) {
     (document.fonts?.ready || Promise.resolve()).then(resplit);
     if (document.querySelector('.quote') && document.fonts?.load) document.fonts.load('italic 500 1em Literata').then(resplit, () => {});
+    if (document.querySelector('.accent') && document.fonts?.load) document.fonts.load('italic 500 1em "Playfair Display"', 'Нн').then(resplit, () => {});
     let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; resplit(); } });
   }
 

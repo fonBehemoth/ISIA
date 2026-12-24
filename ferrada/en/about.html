@@ -43,45 +43,75 @@
 </header>
 
 <main id="main">
-  <section class="about-hero" aria-labelledby="about-title">
-    <div class="about-hero__text">
-      <div class="about-hero__head">
-        <h1 class="h1" id="about-title" data-reveal="lines">Ferrada Group</h1>
-        <p class="lead">An international business group in real estate and company development. We support property deals and help owners grow, restructure and sell their businesses. We bring in the right specialists for every task.</p>
+  <section class="hero ahero" aria-labelledby="about-title">
+    <img class="hero__media" src="../assets/img/about-hero.webp" alt="" width="1920" height="1080" fetchpriority="high">
+    <div class="hero__overlay"></div>
+    <div class="hero__text">
+      <div class="ahero__head">
+        <h1 class="hero__title" id="about-title">Ferrada Group</h1>
+        <p class="ahero__lead">An international business group in real estate and company development. We support property deals and help owners grow, restructure and sell their businesses. We bring in the right specialists for every task.</p>
       </div>
       <ul class="offices" aria-label="Offices">
-        <li class="office"><span class="office__icon"><img src="../assets/icons/office-zurich.svg" alt="" width="24" height="24"></span><span class="office__city">Zurich</span><span class="office__country">Switzerland</span></li>
-        <li class="office"><span class="office__icon"><img src="../assets/icons/office-paris.svg" alt="" width="24" height="24"></span><span class="office__city">Paris</span><span class="office__country">France</span></li>
-        <li class="office"><span class="office__icon"><img src="../assets/icons/office-kyiv.svg" alt="" width="24" height="24"></span><span class="office__city">Kyiv</span><span class="office__country">Ukraine</span></li>
+        <li class="office"><span class="office__icon"><img src="../assets/icons/office-zurich.svg" alt="" width="48" height="48"></span><span class="office__city">Zurich</span><span class="office__country">Switzerland</span></li>
+        <li class="office"><span class="office__icon"><img src="../assets/icons/office-paris.svg" alt="" width="48" height="48"></span><span class="office__city">Paris</span><span class="office__country">France</span></li>
+        <li class="office"><span class="office__icon"><img src="../assets/icons/office-kyiv.svg" alt="" width="48" height="48"></span><span class="office__city">Kyiv</span><span class="office__country">Ukraine</span></li>
       </ul>
-      <div><a class="btn btn--filled" href="#contacts" data-contact>Contact us</a></div>
+      <div class="hero__buttons"><a class="btn btn--white" href="#contacts" data-contact>Contact us</a></div>
     </div>
-    <figure class="about-hero__media" data-reveal="image"><img src="../assets/img/about-hero.webp" alt="Ferrada Group team" width="1920" height="1328"></figure>
   </section>
+  <div class="page-over">
 
   <section class="section about-dirs" id="directions" aria-labelledby="dirs-title">
-    <div class="section-head"><div class="section-head__title"><h2 class="h1" id="dirs-title" data-reveal="lines">What we do</h2></div></div>
-    <div class="dir-bento">
-      <div class="dir-row dir-row--1">
-        <article class="dir-tile dir-tile--photo" data-reveal="rise" style="--i:0">
-          <img class="dir-tile__bg" src="../assets/img/about-dir-house.webp" alt="Modern house with a pool" width="1032" height="440" loading="lazy">
-          <div class="dir-tile__content"><h3 class="dir-tile__title">Real estate</h3><p>We find properties for living and investment and support purchases and sales. We work in 30 locations in Ukraine and abroad.</p></div>
-        </article>
-        <article class="dir-tile dir-tile--teal" data-reveal="rise" style="--i:1">
-          <div class="dir-tile__content"><h3 class="dir-tile__title">Business consulting</h3><p>We prepare businesses for sale and support deals in Ukraine. We help small companies understand the causes of cash gaps and set up their sales teams.</p></div>
-        </article>
-      </div>
-      <div class="dir-row dir-row--2">
-        <article class="dir-tile dir-tile--gold" data-reveal="rise" style="--i:0">
-          <div class="dir-tile__content"><h3 class="dir-tile__title">Strategic marketing</h3><p>Together with the owner we define what makes the company stand out in the market and build promotion that matches their goals and the team’s capabilities.</p></div>
-        </article>
-        <figure class="dir-photo" data-reveal="image"><img src="../assets/img/about-dir-couple.webp" alt="Happy Ferrada Group clients" width="880" height="880" loading="lazy"></figure>
-        <article class="dir-tile dir-tile--tint" data-reveal="rise" style="--i:2">
-          <div class="dir-tile__content"><h3 class="dir-tile__title">AI agents</h3><p>We select processes to automate and introduce AI assistants for the team’s specific tasks.</p></div>
-        </article>
-      </div>
+    <h2 class="h1" id="dirs-title" data-reveal="lines"><em class="accent">What</em> we do</h2>
+    <div class="dir-tiles">
+      <article class="dir-tile" tabindex="0" data-reveal="rise" style="--i:0">
+        <picture>
+          <source media="(max-width:720px)" srcset="../assets/img/about-realty-sm.webp">
+          <source media="(max-width:1600px)" srcset="../assets/img/about-realty-md.webp">
+          <img class="dir-tile__img" src="../assets/img/about-realty.webp" alt="" width="804" height="1200" loading="lazy">
+        </picture>
+        <div class="dir-tile__text">
+          <h3 class="dir-tile__title">Real estate</h3>
+          <div class="dir-tile__more"><p>We find properties for living and investment and support purchases and sales. We work in 30 locations in Ukraine and abroad.</p></div>
+        </div>
+      </article>
+      <article class="dir-tile" tabindex="0" data-reveal="rise" style="--i:1">
+        <picture>
+          <source media="(max-width:720px)" srcset="../assets/img/about-consulting-sm.webp">
+          <source media="(max-width:1600px)" srcset="../assets/img/about-consulting-md.webp">
+          <img class="dir-tile__img" src="../assets/img/about-consulting.webp" alt="" width="804" height="1200" loading="lazy">
+        </picture>
+        <div class="dir-tile__text">
+          <h3 class="dir-tile__title">Business consulting</h3>
+          <div class="dir-tile__more"><p>We prepare businesses for sale and support deals in Ukraine. We help small companies understand the causes of cash gaps and set up their sales teams.</p></div>
+        </div>
+      </article>
+      <article class="dir-tile" tabindex="0" data-reveal="rise" style="--i:2">
+        <picture>
+          <source media="(max-width:720px)" srcset="../assets/img/about-marketing-sm.webp">
+          <source media="(max-width:1600px)" srcset="../assets/img/about-marketing-md.webp">
+          <img class="dir-tile__img" src="../assets/img/about-marketing.webp" alt="" width="804" height="1200" loading="lazy">
+        </picture>
+        <div class="dir-tile__text">
+          <h3 class="dir-tile__title">Strategic marketing</h3>
+          <div class="dir-tile__more"><p>Together with the owner we define what makes the company stand out in the market and build promotion that matches their goals and the team’s capabilities.</p></div>
+        </div>
+      </article>
+      <article class="dir-tile" tabindex="0" data-reveal="rise" style="--i:3">
+        <picture>
+          <source media="(max-width:720px)" srcset="../assets/img/about-ai-sm.webp">
+          <source media="(max-width:1600px)" srcset="../assets/img/about-ai-md.webp">
+          <img class="dir-tile__img" src="../assets/img/about-ai.webp" alt="" width="804" height="1200" loading="lazy">
+        </picture>
+        <div class="dir-tile__text">
+          <h3 class="dir-tile__title">AI agents</h3>
+          <div class="dir-tile__more"><p>We select processes to automate and introduce AI assistants for the team’s specific tasks.</p></div>
+        </div>
+      </article>
     </div>
   </section>
+
+  </div>
 </main>
 
 <footer class="footer">
