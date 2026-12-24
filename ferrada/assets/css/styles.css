@@ -1382,3 +1382,8 @@ img.is-broken{visibility:hidden}
   .contact--light{padding-top:64px;padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){.js .vbar{clip-path:none;transition:none!important}}
+
+/* Footer: company text */
+.footer__brand .footer__lead{color:#fff;font-weight:400}
+.footer__brand p:not(.footer__lead){font-size:16px;line-height:24px}
+.footer__dirs span{display:block;color:var(--gold)}
