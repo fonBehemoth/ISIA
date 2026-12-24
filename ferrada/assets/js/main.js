@@ -5,8 +5,18 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   // A photo that fails to load hides itself; its frame shows brand green with the logo instead of a broken-image icon.
-  const broken = img => { img.classList.add('is-broken'); img.parentElement?.classList.add('no-photo'); };
+  // One dropped request must not leave it that way, so it is asked for again after 1 s and 4 s, and shown once it arrives.
+  const retries = new WeakMap();
+  const markBroken = (img, on) => { img.classList.toggle('is-broken', on); img.parentElement?.classList.toggle('no-photo', on); };
+  const broken = img => {
+    markBroken(img, true);
+    const n = retries.get(img) || 0;
+    if (n > 1) return;
+    retries.set(img, n + 1);
+    setTimeout(() => { img.loading = 'eager'; img.src = img.src; }, n ? 4000 : 1000);
+  };
   addEventListener('error', e => { if (e.target.tagName === 'IMG') broken(e.target); }, true);
+  addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.classList.contains('is-broken')) markBroken(e.target, false); }, true);
   $$('img').forEach(img => { if (img.complete && img.getAttribute('src') && !img.naturalWidth) broken(img); });
 
   // Header stays in place (sticky); the client did not want it to slide away on scroll.
