@@ -93,6 +93,7 @@
     const tabs = $$('[role=tab]', root);
     const select = t => {
       tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+      t.dispatchEvent(new CustomEvent('tabselect', { bubbles: true }));
     };
     tabs.forEach((t, n) => {
       t.addEventListener('click', () => select(t));

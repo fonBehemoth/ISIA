@@ -8,15 +8,17 @@
   function splitLines(el) {
     const text = el.textContent.trim().replace(/\s+/g, ' ');
     const words = [...el.childNodes].flatMap(n => {
+      if (n.nodeName === 'BR') return [{ t: ' ', br: true }]; // a forced line break in the source
       const cls = n.nodeType === 1 && n.matches('.accent') ? 'accent' : '';
       return (n.textContent.match(/\s+|\S+/g) || []).map(t => ({ t: t.trim() ? t : ' ', cls }));
     });
     const piece = w => { const s = document.createElement('span'); s.textContent = w.t; if (w.cls) s.className = w.cls; return s; };
     el.textContent = '';
-    const spans = words.map(w => { const s = piece(w); el.append(s); return s; });
+    const spans = words.map(w => { const s = w.br ? document.createElement('br') : piece(w); el.append(s); return s; });
     const lines = [];
     let bottom = null;
     spans.forEach((s, i) => {
+      if (words[i].br) { bottom = null; return; }
       if (words[i].t === ' ') { lines.at(-1)?.push(words[i]); return; }
       const r = s.getBoundingClientRect();
       if (bottom === null || r.top > bottom - r.height / 3) { lines.push([]); bottom = r.bottom; }
