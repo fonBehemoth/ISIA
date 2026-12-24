@@ -50,12 +50,14 @@
   }
 
 
-  // Logo tile video: plays once and rests on the Earth frame (data-stop-at, seconds); reduced motion shows that frame at once.
-  document.querySelectorAll('video[data-stop-at]').forEach(v => {
-    const at = +v.dataset.stopAt;
-    const hold = () => { if (v.currentTime >= at) { v.pause(); v.currentTime = at; } };
-    v.addEventListener('timeupdate', hold);
-    if (reduced) { v.removeAttribute('autoplay'); v.pause(); v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, { once: true }); }
+  // Logo tile video: plays once and rests on its last frame. The Earth slows down in the file itself, so nothing is
+  // paused or seeked here (that made the picture jump back). Reduced motion shows the last frame at once.
+  document.querySelectorAll('video[data-rest-end]').forEach(v => {
+    if (reduced) {
+      v.removeAttribute('autoplay'); v.pause();
+      const rest = () => { v.currentTime = Math.max(0, v.duration - .04); };
+      v.readyState ? rest() : v.addEventListener('loadedmetadata', rest, { once: true });
+    }
     v.closest('.tile--logo')?.addEventListener('click', () => { if (!reduced) { v.currentTime = 0; v.play(); } });
   });
 
