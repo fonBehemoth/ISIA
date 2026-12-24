@@ -1317,3 +1317,7 @@ img.is-broken{visibility:hidden}
 .country__more{display:flex;justify-content:center;margin-top:48px}
 .country__know{margin-top:var(--section-y);background:#fff;border-radius:var(--r-lg);padding:48px;display:grid;grid-template-columns:1fr 1.6fr;gap:24px 64px}
 @media (max-width:720px){.country__intro{margin-top:12px}.country__know{grid-template-columns:1fr;padding:32px 20px}}
+
+/* Footer locations: the long list is folded on phones */
+.footer__more{display:none;margin-top:12px;padding:8px 0;background:none;border:0;color:var(--gold);font:inherit;font-size:16px;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (max-width:720px){.js .footer__group--loc:not(.is-open) .is-more{display:none}.js .footer__group--loc:not(.is-open) .footer__more{display:block}}
