@@ -44,7 +44,10 @@
 
 <main id="main">
   <section class="hero ahero" aria-labelledby="about-title">
-    <img class="hero__media" src="assets/img/about-hero.webp" alt="" width="1920" height="1080" fetchpriority="high">
+    <video class="hero__media" autoplay muted loop playsinline preload="metadata" poster="assets/img/about-hero.webp">
+      <source src="assets/video/about-hero-mobile.mp4" type="video/mp4" media="(max-width: 720px)">
+      <source src="assets/video/about-hero.mp4" type="video/mp4">
+    </video>
     <div class="hero__overlay"></div>
     <div class="hero__text">
       <div class="ahero__head">
