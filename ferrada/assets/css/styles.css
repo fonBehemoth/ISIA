@@ -579,6 +579,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .loc li:hover,.loc li.is-active,.menu li:hover{background:var(--bg-surface)}
 .loc li svg,.menu li svg{margin-left:auto;flex:none;visibility:hidden;color:var(--primary)}
 .loc li[aria-selected=true] svg,.menu li[aria-selected=true] svg{visibility:visible}
+.loc li.loc__sub{padding-left:28px}
 .loc__name{white-space:nowrap}
 .loc__hint{flex:1;min-width:0;font-size:14px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .loc__empty{padding:10px 12px;color:var(--text-secondary)}
@@ -1287,3 +1288,18 @@ img.is-broken{visibility:hidden}
   .dir-tile__more p{padding-top:8px}
 }
 @media (prefers-reduced-motion:reduce){.dir-tile__img,.dir-tile__more,.dir-tile__more p{transition:none!important}.dir-tile .dir-tile__img{scale:none!important}}
+
+/* Longer words of the translated versions, and laptop widths just above the tablet layout */
+@media (min-width:1201px) and (max-width:1520px){
+  .ftrig__btn{padding:0 12px;font-size:16px;gap:6px}
+  .ftrig__btn.is-set{padding:0 11px}
+  .fbar__all{padding:0 14px;font-size:16px}
+  .fsearch__input{font-size:16px}
+  .fbar .fsearch{min-width:180px}
+  .footer__main{gap:40px}
+  .footer__brand{flex:1 1 320px}
+  .footer__brand p{font-size:18px;line-height:26px}
+  .footer__col{flex:0 1 auto;min-width:max-content}
+  .bstep{grid-template-columns:100px minmax(0,2fr) minmax(0,3fr)}
+  .bstep__title{font-size:32px}
+}

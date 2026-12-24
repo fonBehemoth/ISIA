@@ -1,4 +1,4 @@
-/* UI strings for the EN and RU versions. Ukrainian is the source text: T('…') returns it unchanged on UA pages.
+/* UI strings for the translated versions. Ukrainian is the source text: T('…') returns it unchanged on UA pages.
    Placeholders: T('Номер {num} скопійовано', { num }). */
 (() => {
   const DICT = {
@@ -18,6 +18,130 @@
       'Номер {num} скопійовано': 'Number {num} copied', 'Наш номер: {num}': 'Our number: {num}',
       'Усі фото ({n})': 'All photos ({n})', 'Посилання скопійовано': 'Link copied',
       'Не вдалося скопіювати посилання': 'Could not copy the link', 'Згорнути': 'Show less', 'Читати повністю': 'Read more'
+    },
+    de: {
+      'об’єкт': 'Objekt',
+      'об’єкти': 'Objekte',
+      'об’єктів': 'Objekte',
+      'спальня': 'Schlafzimmer',
+      'спальні': 'Schlafzimmer',
+      'спалень': 'Schlafzimmer',
+      '{n} млн': '{n} Mio.',
+      '{n} тис.': '{n} Tsd.',
+      'до {v}': 'bis {v}',
+      'від {v}': 'ab {v}',
+      'Тип об’єкта': 'Objektart',
+      'Тип інвестицій': 'Investitionsart',
+      'Прибрати фільтр: {v}': 'Filter entfernen: {v}',
+      'Очистити все': 'Alles löschen',
+      'Знайдено {v}': '{v} gefunden',
+      'Показано {a} з {b}': '{a} von {b} angezeigt',
+      'Слайд {n}': 'Slide {n}',
+      'Демо-версія сайту: заявки поки не надсилаються. Зателефонуйте нам або напишіть у Telegram.': 'Demoversion der Website: Anfragen werden noch nicht gesendet. Rufen Sie uns an oder schreiben Sie uns auf Telegram.',
+      'Надсилаємо…': 'Wird gesendet…',
+      'Дякуємо! Ми зв’яжемося з вами найближчим часом.': 'Vielen Dank! Wir melden uns in Kürze bei Ihnen.',
+      'Не вдалося надіслати заявку. Зателефонуйте нам або напишіть у Telegram.': 'Die Anfrage konnte nicht gesendet werden. Rufen Sie uns an oder schreiben Sie uns auf Telegram.',
+      'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у Telegram.': 'Die Anmeldung konnte nicht gesendet werden. Versuchen Sie es noch einmal oder schreiben Sie uns auf Telegram.',
+      'Номер {num} скопійовано': 'Nummer {num} kopiert',
+      'Наш номер: {num}': 'Unsere Nummer: {num}',
+      'Усі фото ({n})': 'Alle Fotos ({n})',
+      'Посилання скопійовано': 'Link kopiert',
+      'Не вдалося скопіювати посилання': 'Link konnte nicht kopiert werden',
+      'Згорнути': 'Weniger anzeigen',
+      'Читати повністю': 'Weiterlesen'
+    },
+    fr: {
+      'об’єкт': 'bien',
+      'об’єкти': 'biens',
+      'об’єктів': 'biens',
+      'спальня': 'chambre',
+      'спальні': 'chambres',
+      'спалень': 'chambres',
+      '{n} млн': '{n} M',
+      '{n} тис.': '{n} k',
+      'до {v}': 'jusqu’à {v}',
+      'від {v}': 'à partir de {v}',
+      'Тип об’єкта': 'Type de bien',
+      'Тип інвестицій': 'Type d’investissement',
+      'Прибрати фільтр: {v}': 'Retirer le filtre : {v}',
+      'Очистити все': 'Tout effacer',
+      'Знайдено {v}': 'Résultats : {v}',
+      'Показано {a} з {b}': '{a} sur {b} affichés',
+      'Слайд {n}': 'Diapositive {n}',
+      'Демо-версія сайту: заявки поки не надсилаються. Зателефонуйте нам або напишіть у Telegram.': 'Version de démonstration : les demandes ne sont pas encore envoyées. Appelez-nous ou écrivez-nous sur Telegram.',
+      'Надсилаємо…': 'Envoi en cours…',
+      'Дякуємо! Ми зв’яжемося з вами найближчим часом.': 'Merci ! Nous vous contacterons très prochainement.',
+      'Не вдалося надіслати заявку. Зателефонуйте нам або напишіть у Telegram.': 'La demande n’a pas pu être envoyée. Appelez-nous ou écrivez-nous sur Telegram.',
+      'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у Telegram.': 'La demande n’a pas pu être envoyée. Réessayez ou écrivez-nous sur Telegram.',
+      'Номер {num} скопійовано': 'Numéro {num} copié',
+      'Наш номер: {num}': 'Notre numéro : {num}',
+      'Усі фото ({n})': 'Toutes les photos ({n})',
+      'Посилання скопійовано': 'Lien copié',
+      'Не вдалося скопіювати посилання': 'Impossible de copier le lien',
+      'Згорнути': 'Réduire',
+      'Читати повністю': 'Lire la suite'
+    },
+    it: {
+      'об’єкт': 'immobile',
+      'об’єкти': 'immobili',
+      'об’єктів': 'immobili',
+      'спальня': 'camera',
+      'спальні': 'camere',
+      'спалень': 'camere',
+      '{n} млн': '{n} mln',
+      '{n} тис.': '{n} mila',
+      'до {v}': 'fino a {v}',
+      'від {v}': 'da {v}',
+      'Тип об’єкта': 'Tipo di immobile',
+      'Тип інвестицій': 'Tipo di investimento',
+      'Прибрати фільтр: {v}': 'Rimuovi filtro: {v}',
+      'Очистити все': 'Cancella tutto',
+      'Знайдено {v}': 'Risultati: {v}',
+      'Показано {a} з {b}': '{a} di {b} visualizzati',
+      'Слайд {n}': 'Slide {n}',
+      'Демо-версія сайту: заявки поки не надсилаються. Зателефонуйте нам або напишіть у Telegram.': 'Versione demo del sito: le richieste non vengono ancora inviate. Chiamateci o scriveteci su Telegram.',
+      'Надсилаємо…': 'Invio in corso…',
+      'Дякуємо! Ми зв’яжемося з вами найближчим часом.': 'Grazie! Vi contatteremo a breve.',
+      'Не вдалося надіслати заявку. Зателефонуйте нам або напишіть у Telegram.': 'Non è stato possibile inviare la richiesta. Chiamateci o scriveteci su Telegram.',
+      'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у Telegram.': 'Non è stato possibile inviare la richiesta. Riprovate o scriveteci su Telegram.',
+      'Номер {num} скопійовано': 'Numero {num} copiato',
+      'Наш номер: {num}': 'Il nostro numero: {num}',
+      'Усі фото ({n})': 'Tutte le foto ({n})',
+      'Посилання скопійовано': 'Link copiato',
+      'Не вдалося скопіювати посилання': 'Impossibile copiare il link',
+      'Згорнути': 'Mostra meno',
+      'Читати повністю': 'Leggi tutto'
+    },
+    es: {
+      'об’єкт': 'inmueble',
+      'об’єкти': 'inmuebles',
+      'об’єктів': 'inmuebles',
+      'спальня': 'dormitorio',
+      'спальні': 'dormitorios',
+      'спалень': 'dormitorios',
+      '{n} млн': '{n} M',
+      '{n} тис.': '{n} mil',
+      'до {v}': 'hasta {v}',
+      'від {v}': 'desde {v}',
+      'Тип об’єкта': 'Tipo de inmueble',
+      'Тип інвестицій': 'Tipo de inversión',
+      'Прибрати фільтр: {v}': 'Quitar filtro: {v}',
+      'Очистити все': 'Borrar todo',
+      'Знайдено {v}': 'Resultados: {v}',
+      'Показано {a} з {b}': 'Mostrando {a} de {b}',
+      'Слайд {n}': 'Diapositiva {n}',
+      'Демо-версія сайту: заявки поки не надсилаються. Зателефонуйте нам або напишіть у Telegram.': 'Versión de demostración: las solicitudes aún no se envían. Llámenos o escríbanos por Telegram.',
+      'Надсилаємо…': 'Enviando…',
+      'Дякуємо! Ми зв’яжемося з вами найближчим часом.': '¡Gracias! Nos pondremos en contacto con usted en breve.',
+      'Не вдалося надіслати заявку. Зателефонуйте нам або напишіть у Telegram.': 'No se ha podido enviar la solicitud. Llámenos o escríbanos por Telegram.',
+      'Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у Telegram.': 'No se ha podido enviar la solicitud. Inténtelo de nuevo o escríbanos por Telegram.',
+      'Номер {num} скопійовано': 'Número {num} copiado',
+      'Наш номер: {num}': 'Nuestro número: {num}',
+      'Усі фото ({n})': 'Todas las fotos ({n})',
+      'Посилання скопійовано': 'Enlace copiado',
+      'Не вдалося скопіювати посилання': 'No se ha podido copiar el enlace',
+      'Згорнути': 'Mostrar menos',
+      'Читати повністю': 'Leer más'
     },
     ru: {
       'об’єкт': 'объект', 'об’єкти': 'объекта', 'об’єктів': 'объектов',
@@ -41,9 +165,11 @@
   const dict = DICT[lang] || {};
   window.LANG = lang;
   window.T = (s, vars) => (dict[s] || s).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m));
-  /* one / few / many: Ukrainian and Russian rules; English has one / other. */
+  /* $1,5 млн on UA, EN and RU pages; 1,5 Mio. $ in the languages that write the currency after the number. */
+  window.MONEY = (sign, amount) => (['de', 'fr', 'it', 'es'].includes(lang) ? `${amount}\u00a0${sign}` : sign + amount);
+  /* one / few / many: Ukrainian and Russian rules; the others have one / other. */
   window.PLURAL = (n, one, few, many) => {
-    if (lang === 'en') return T(n === 1 ? one : many);
+    if (lang !== 'uk' && lang !== 'ru') return T(n === 1 || (lang === 'fr' && n === 0) ? one : many);
     const a = n % 10, b = n % 100;
     return T(a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many);
   };

@@ -22,14 +22,14 @@
 
   const plural = window.PLURAL;
   const objects = n => `${n} ${plural(n, 'об’єкт', 'об’єкти', 'об’єктів')}`;
-  const money = n => n >= 1e6 ? T('{n} млн', { n: +(n / 1e6).toFixed(1) }) : n >= 1e3 ? T('{n} тис.', { n: +(n / 1e3).toFixed(0) }) : String(n);
+  const money = n => n >= 1e6 ? T('{n} млн', { n: String(+(n / 1e6).toFixed(1)).replace('.', window.LANG === 'en' ? '.' : ',') }) : n >= 1e3 ? T('{n} тис.', { n: +(n / 1e3).toFixed(0) }) : String(n);
   const num = v => { const n = parseInt(String(v).replace(/\D/g, ''), 10); return Number.isFinite(n) ? n : null; };
   const bedsLabel = b => `${BEDS[b]} ${plural(b, 'спальня', 'спальні', 'спалень')}`;
   const priceLabel = p => {
     const c = CUR[p.cur];
-    if (p.min != null && p.max != null) return `${c}${money(p.min)} – ${money(p.max)}`;
-    if (p.max != null) return T('до {v}', { v: c + money(p.max) });
-    if (p.min != null) return T('від {v}', { v: c + money(p.min) });
+    if (p.min != null && p.max != null) return MONEY(c, `${money(p.min)} – ${money(p.max)}`);
+    if (p.max != null) return T('до {v}', { v: MONEY(c, money(p.max)) });
+    if (p.min != null) return T('від {v}', { v: MONEY(c, money(p.min)) });
     return '';
   };
 
@@ -231,11 +231,12 @@
 
   // --- drawer ---------------------------------------------------------------------------------------------
   const drawer = $('[data-drawer]');
+  let wiped = false;
   const readDrawer = () => {
     const s = empty();
     $$('input[name=d-loc]:checked', drawer).forEach(i => s.loc.add(i.value));
-    // keep locations chosen in search that the drawer doesn't list
-    state.loc.forEach(k => { if (!$(`input[name=d-loc][value="${k}"]`, drawer)) s.loc.add(k); });
+    // keep places chosen in search that the drawer doesn't list (it shows countries), unless "reset all" was pressed
+    if (!wiped) state.loc.forEach(k => { if (!$(`input[name=d-loc][value="${k}"]`, drawer)) s.loc.add(k); });
     $$('input[name=d-type]:checked', drawer).forEach(i => s.type.add(i.value));
     $$('input[name=d-invest]:checked', drawer).forEach(i => s.invest.add(i.value));
     s.beds = +($('input[name=d-beds]:checked', drawer)?.value || 0);
@@ -254,7 +255,7 @@
     $$('input[name^="x-"]', drawer).forEach(i => { i.checked = !!s.extra.get(i.name)?.has(i.value); });
   };
   const drawerCount = () => { $('[data-apply-count]').textContent = objects(count(readDrawer())); };
-  $('[data-drawer-open]').addEventListener('click', () => { closeAll(); writeDrawer(state); drawerCount(); drawer.showModal(); document.body.style.overflow = 'hidden'; });
+  $('[data-drawer-open]').addEventListener('click', () => { closeAll(); wiped = false; writeDrawer(state); drawerCount(); drawer.showModal(); document.body.style.overflow = 'hidden'; });
   drawer.addEventListener('close', () => { document.body.style.overflow = ''; });
   $('[data-drawer-close]').addEventListener('click', () => drawer.close());
   drawer.addEventListener('click', e => { if (e.target === drawer) drawer.close(); });
@@ -262,7 +263,7 @@
   $$('[name="d-p-min"],[name="d-p-max"]', drawer).forEach(i => i.addEventListener('input', () => {
     const n = num(i.value); i.value = n == null ? '' : n.toLocaleString('uk-UA'); drawerCount();
   }));
-  $('[data-reset-all]', drawer).addEventListener('click', () => { writeDrawer(empty()); drawerCount(); });
+  $('[data-reset-all]', drawer).addEventListener('click', () => { wiped = true; writeDrawer(empty()); drawerCount(); });
   $('[data-drawer-apply]').addEventListener('click', () => {
     state = readDrawer();
     $('[name="p-min"]').value = state.price.min != null ? state.price.min.toLocaleString('uk-UA') : '';

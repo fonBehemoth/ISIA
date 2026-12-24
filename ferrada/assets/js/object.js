@@ -94,7 +94,7 @@
   const fmt = (n, c) => {
     const v = Math.round(n * RATE[c]);
     const s = (c === 'USD' || v < 1e5 ? v : Math.round(v / 1000) * 1000).toLocaleString('uk-UA').replace(/\s/g, '\u00a0');
-    return (c === 'USD' ? '' : '≈ ') + (c === 'UAH' ? `${s} ₴` : SIGN[c] + s);
+    return (c === 'USD' ? '' : '≈ ') + (c === 'UAH' ? `${s} ₴` : MONEY(SIGN[c], s));
   };
   $$('[data-currency] input').forEach(i => i.addEventListener('change', () => {
     $$('[data-price-usd]').forEach(el => { el.textContent = fmt(+el.dataset.priceUsd, i.value); });
