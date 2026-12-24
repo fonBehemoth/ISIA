@@ -116,6 +116,14 @@
 
     const none = !hit.length;
     $('[data-empty]').hidden = !none; grid.hidden = none;
+    // Nothing in the chosen places at all (whatever the other filters): offer a selection instead of "nothing found".
+    const noPlace = none && state.loc.size > 0 && !count({ ...empty(), loc: state.loc });
+    $('[data-empty-loc]').hidden = !noPlace; $('[data-empty-any]').hidden = noPlace;
+    if (noPlace) {
+      const names = [...state.loc].map(k => LOC[k]).join(', ');
+      $('[data-empty-loc-title]').textContent = T('{loc}: підберемо об’єкт під ваш запит', { loc: names });
+      $('[data-empty-loc-value]').defaultValue = names; // defaultValue: form.reset() after sending keeps it
+    }
     if (none && !$('[data-suggest]').children.length) {
       $('[data-suggest]').append(...cards.slice(0, 4).map(c => { const n = c.cloneNode(true); n.hidden = false; n.removeAttribute('data-obj'); return n; }));
     }

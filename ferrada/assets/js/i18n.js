@@ -3,6 +3,7 @@
 (() => {
   const DICT = {
     en: {
+      '{loc}: підберемо об’єкт під ваш запит': '{loc}: we will find a property to match your request',
       'об’єкт': 'property', 'об’єкти': 'properties', 'об’єктів': 'properties',
       'спальня': 'bedroom', 'спальні': 'bedrooms', 'спалень': 'bedrooms',
       '{n} млн': '{n}M', '{n} тис.': '{n}K', 'до {v}': 'up to {v}', 'від {v}': 'from {v}',
@@ -20,6 +21,7 @@
       'Не вдалося скопіювати посилання': 'Could not copy the link', 'Згорнути': 'Show less', 'Читати повністю': 'Read more'
     },
     de: {
+      '{loc}: підберемо об’єкт під ваш запит': '{loc}: Wir finden das passende Objekt für Sie',
       'об’єкт': 'Objekt',
       'об’єкти': 'Objekte',
       'об’єктів': 'Objekte',
@@ -51,6 +53,7 @@
       'Читати повністю': 'Weiterlesen'
     },
     fr: {
+      '{loc}: підберемо об’єкт під ваш запит': '{loc} : nous trouverons le bien qui vous correspond',
       'об’єкт': 'bien',
       'об’єкти': 'biens',
       'об’єктів': 'biens',
@@ -82,6 +85,7 @@
       'Читати повністю': 'Lire la suite'
     },
     it: {
+      '{loc}: підберемо об’єкт під ваш запит': '{loc}: troveremo l’immobile adatto a voi',
       'об’єкт': 'immobile',
       'об’єкти': 'immobili',
       'об’єктів': 'immobili',
@@ -113,6 +117,7 @@
       'Читати повністю': 'Leggi tutto'
     },
     es: {
+      '{loc}: підберемо об’єкт під ваш запит': '{loc}: encontraremos el inmueble que busca',
       'об’єкт': 'inmueble',
       'об’єкти': 'inmuebles',
       'об’єктів': 'inmuebles',
@@ -144,6 +149,7 @@
       'Читати повністю': 'Leer más'
     },
     ru: {
+      '{loc}: підберемо об’єкт під ваш запит': '{loc}: подберём объект под ваш запрос',
       'об’єкт': 'объект', 'об’єкти': 'объекта', 'об’єктів': 'объектов',
       'спальня': 'спальня', 'спальні': 'спальни', 'спалень': 'спален',
       '{n} млн': '{n} млн', '{n} тис.': '{n} тыс.', 'до {v}': 'до {v}', 'від {v}': 'от {v}',
