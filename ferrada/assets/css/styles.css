@@ -579,6 +579,7 @@ legend{font-weight:500;font-size:18px;line-height:28px;padding:0;margin-bottom:1
 .loc li:hover,.loc li.is-active,.menu li:hover{background:var(--bg-surface)}
 .loc li svg,.menu li svg{margin-left:auto;flex:none;visibility:hidden;color:var(--primary)}
 .loc li[aria-selected=true] svg,.menu li[aria-selected=true] svg{visibility:visible}
+.loc li.loc__sub{padding-left:28px}
 .loc__name{white-space:nowrap}
 .loc__hint{flex:1;min-width:0;font-size:14px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .loc__empty{padding:10px 12px;color:var(--text-secondary)}
@@ -1287,3 +1288,31 @@ img.is-broken{visibility:hidden}
   .dir-tile__more p{padding-top:8px}
 }
 @media (prefers-reduced-motion:reduce){.dir-tile__img,.dir-tile__more,.dir-tile__more p{transition:none!important}.dir-tile .dir-tile__img{scale:none!important}}
+
+/* Longer words of the translated versions, and laptop widths just above the tablet layout */
+@media (min-width:1201px) and (max-width:1520px){
+  .ftrig__btn{padding:0 12px;font-size:16px;gap:6px}
+  .ftrig__btn.is-set{padding:0 11px}
+  .fbar__all{padding:0 14px;font-size:16px}
+  .fsearch__input{font-size:16px}
+  .fbar .fsearch{min-width:180px}
+  .footer__main{gap:40px}
+  .footer__brand{flex:1 1 320px}
+  .footer__brand p{font-size:18px;line-height:26px}
+  .footer__col{flex:0 1 auto;min-width:max-content}
+  .bstep{grid-template-columns:100px minmax(0,2fr) minmax(0,3fr)}
+  .bstep__title{font-size:32px}
+}
+
+/* Catalog: a country without objects shows a request form instead of "nothing found" */
+.empty__card[hidden]{display:none}
+.empty__form{width:100%;max-width:720px;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left}
+.empty__form>.empty__actions,.empty__form>.form-status,.empty__form>.form-note,.empty__form>.ts-slot{grid-column:1/-1;margin:0;text-align:center}
+.empty__form .form-status:empty{display:none}
+@media (max-width:720px){.empty__form{grid-template-columns:1fr}.empty__form .btn{width:100%}}
+
+/* Country pages */
+.country__intro{max-width:820px;margin-top:-16px;color:var(--text-secondary)}
+.country__more{display:flex;justify-content:center;margin-top:48px}
+.country__know{margin-top:var(--section-y);background:#fff;border-radius:var(--r-lg);padding:48px;display:grid;grid-template-columns:1fr 1.6fr;gap:24px 64px}
+@media (max-width:720px){.country__intro{margin-top:12px}.country__know{grid-template-columns:1fr;padding:32px 20px}}
