@@ -43,45 +43,75 @@
 </header>
 
 <main id="main">
-  <section class="about-hero" aria-labelledby="about-title">
-    <div class="about-hero__text">
-      <div class="about-hero__head">
-        <h1 class="h1" id="about-title" data-reveal="lines">Ferrada Group</h1>
-        <p class="lead">Міжнародна бізнес-група у сфері нерухомості та розвитку компаній. Супроводжуємо угоди з нерухомістю та допомагаємо власникам розвивати, перебудовувати й продавати бізнес. Під кожне завдання залучаємо потрібних фахівців.</p>
+  <section class="hero ahero" aria-labelledby="about-title">
+    <img class="hero__media" src="assets/img/about-hero.webp" alt="" width="1920" height="1080" fetchpriority="high">
+    <div class="hero__overlay"></div>
+    <div class="hero__text">
+      <div class="ahero__head">
+        <h1 class="hero__title" id="about-title">Ferrada Group</h1>
+        <p class="ahero__lead">Міжнародна бізнес-група у сфері нерухомості та розвитку компаній. Супроводжуємо угоди з нерухомістю та допомагаємо власникам розвивати, перебудовувати й продавати бізнес. Під кожне завдання залучаємо потрібних фахівців.</p>
       </div>
       <ul class="offices" aria-label="Офіси">
-        <li class="office"><span class="office__icon"><img src="assets/icons/office-zurich.svg" alt="" width="24" height="24"></span><span class="office__city">Цюрих</span><span class="office__country">Швейцарія</span></li>
-        <li class="office"><span class="office__icon"><img src="assets/icons/office-paris.svg" alt="" width="24" height="24"></span><span class="office__city">Париж</span><span class="office__country">Франція</span></li>
-        <li class="office"><span class="office__icon"><img src="assets/icons/office-kyiv.svg" alt="" width="24" height="24"></span><span class="office__city">Київ</span><span class="office__country">Україна</span></li>
+        <li class="office"><span class="office__icon"><img src="assets/icons/office-zurich.svg" alt="" width="48" height="48"></span><span class="office__city">Цюрих</span><span class="office__country">Швейцарія</span></li>
+        <li class="office"><span class="office__icon"><img src="assets/icons/office-paris.svg" alt="" width="48" height="48"></span><span class="office__city">Париж</span><span class="office__country">Франція</span></li>
+        <li class="office"><span class="office__icon"><img src="assets/icons/office-kyiv.svg" alt="" width="48" height="48"></span><span class="office__city">Київ</span><span class="office__country">Україна</span></li>
       </ul>
-      <div><a class="btn btn--filled" href="#contacts" data-contact>Зв’язатися з нами</a></div>
+      <div class="hero__buttons"><a class="btn btn--white" href="#contacts" data-contact>Зв’язатися з нами</a></div>
     </div>
-    <figure class="about-hero__media" data-reveal="image"><img src="assets/img/about-hero.webp" alt="Команда Ferrada Group" width="1920" height="1328"></figure>
   </section>
+  <div class="page-over">
 
   <section class="section about-dirs" id="directions" aria-labelledby="dirs-title">
-    <div class="section-head"><div class="section-head__title"><h2 class="h1" id="dirs-title" data-reveal="lines">Напрями роботи</h2></div></div>
-    <div class="dir-bento">
-      <div class="dir-row dir-row--1">
-        <article class="dir-tile dir-tile--photo" data-reveal="rise" style="--i:0">
-          <img class="dir-tile__bg" src="assets/img/about-dir-house.webp" alt="Сучасний будинок з басейном" width="1032" height="440" loading="lazy">
-          <div class="dir-tile__content"><h3 class="dir-tile__title">Нерухомість</h3><p>Підбираємо об’єкти для життя та інвестицій, супроводжуємо купівлю й продаж. Працюємо в 30 локаціях в Україні та за кордоном.</p></div>
-        </article>
-        <article class="dir-tile dir-tile--teal" data-reveal="rise" style="--i:1">
-          <div class="dir-tile__content"><h3 class="dir-tile__title">Бізнес-консалтинг</h3><p>Готуємо бізнес до продажу та супроводжуємо угоди в Україні. Допомагаємо малим компаніям розібратися в причинах касових розривів і налагодити роботу відділу продажів.</p></div>
-        </article>
-      </div>
-      <div class="dir-row dir-row--2">
-        <article class="dir-tile dir-tile--gold" data-reveal="rise" style="--i:0">
-          <div class="dir-tile__content"><h3 class="dir-tile__title">Стратегічний маркетинг</h3><p>Разом із власником визначаємо, чим компанія вирізняється на ринку, і вибудовуємо просування, яке відповідає його цілям і можливостям команди.</p></div>
-        </article>
-        <figure class="dir-photo" data-reveal="image"><img src="assets/img/about-dir-couple.webp" alt="Щасливі клієнти Ferrada Group" width="880" height="880" loading="lazy"></figure>
-        <article class="dir-tile dir-tile--tint" data-reveal="rise" style="--i:2">
-          <div class="dir-tile__content"><h3 class="dir-tile__title">AI-агенти</h3><p>Підбираємо процеси для автоматизації та впроваджуємо AI-помічників під конкретні завдання команди.</p></div>
-        </article>
-      </div>
+    <h2 class="h1" id="dirs-title" data-reveal="lines"><em class="accent">Напрями</em> роботи</h2>
+    <div class="dir-tiles">
+      <article class="dir-tile" tabindex="0" data-reveal="rise" style="--i:0">
+        <picture>
+          <source media="(max-width:720px)" srcset="assets/img/about-realty-sm.webp">
+          <source media="(max-width:1600px)" srcset="assets/img/about-realty-md.webp">
+          <img class="dir-tile__img" src="assets/img/about-realty.webp" alt="" width="804" height="1200" loading="lazy">
+        </picture>
+        <div class="dir-tile__text">
+          <h3 class="dir-tile__title">Нерухомість</h3>
+          <div class="dir-tile__more"><p>Підбираємо об’єкти для життя та інвестицій, супроводжуємо купівлю й продаж. Працюємо в 30 локаціях в Україні та за кордоном.</p></div>
+        </div>
+      </article>
+      <article class="dir-tile" tabindex="0" data-reveal="rise" style="--i:1">
+        <picture>
+          <source media="(max-width:720px)" srcset="assets/img/about-consulting-sm.webp">
+          <source media="(max-width:1600px)" srcset="assets/img/about-consulting-md.webp">
+          <img class="dir-tile__img" src="assets/img/about-consulting.webp" alt="" width="804" height="1200" loading="lazy">
+        </picture>
+        <div class="dir-tile__text">
+          <h3 class="dir-tile__title">Бізнес-консалтинг</h3>
+          <div class="dir-tile__more"><p>Готуємо бізнес до продажу та супроводжуємо угоди в Україні. Допомагаємо малим компаніям розібратися в причинах касових розривів і налагодити роботу відділу продажів.</p></div>
+        </div>
+      </article>
+      <article class="dir-tile" tabindex="0" data-reveal="rise" style="--i:2">
+        <picture>
+          <source media="(max-width:720px)" srcset="assets/img/about-marketing-sm.webp">
+          <source media="(max-width:1600px)" srcset="assets/img/about-marketing-md.webp">
+          <img class="dir-tile__img" src="assets/img/about-marketing.webp" alt="" width="804" height="1200" loading="lazy">
+        </picture>
+        <div class="dir-tile__text">
+          <h3 class="dir-tile__title">Стратегічний маркетинг</h3>
+          <div class="dir-tile__more"><p>Разом із власником визначаємо, чим компанія вирізняється на ринку, і вибудовуємо просування, яке відповідає його цілям і можливостям команди.</p></div>
+        </div>
+      </article>
+      <article class="dir-tile" tabindex="0" data-reveal="rise" style="--i:3">
+        <picture>
+          <source media="(max-width:720px)" srcset="assets/img/about-ai-sm.webp">
+          <source media="(max-width:1600px)" srcset="assets/img/about-ai-md.webp">
+          <img class="dir-tile__img" src="assets/img/about-ai.webp" alt="" width="804" height="1200" loading="lazy">
+        </picture>
+        <div class="dir-tile__text">
+          <h3 class="dir-tile__title">AI-агенти</h3>
+          <div class="dir-tile__more"><p>Підбираємо процеси для автоматизації та впроваджуємо AI-помічників під конкретні завдання команди.</p></div>
+        </div>
+      </article>
     </div>
   </section>
+
+  </div>
 </main>
 
 <footer class="footer">
