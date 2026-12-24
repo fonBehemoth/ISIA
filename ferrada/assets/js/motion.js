@@ -45,8 +45,7 @@
   if (reduced) headings.forEach(addMarks);
   if (!reduced) {
     (document.fonts?.ready || Promise.resolve()).then(resplit);
-    if (document.querySelector('.quote') && document.fonts?.load) document.fonts.load('italic 500 1em Literata').then(resplit, () => {});
-    if (document.querySelector('.accent') && document.fonts?.load) document.fonts.load('italic 500 1em "Playfair Display"', 'Нн').then(resplit, () => {});
+    if (document.querySelector('.quote, .accent') && document.fonts?.load) document.fonts.load('italic 500 1em Literata').then(resplit, () => {});
     let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; resplit(); } });
   }
 
@@ -66,6 +65,9 @@
   }));
 
 
+
+  // Hero videos stay on the first frame when the visitor asked for less motion.
+  if (reduced) document.querySelectorAll('video.hero__media').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
 
   // Home hero: darken the pinned video a little as the page slides over it.
   const heroEl = document.querySelector('.hero');
