@@ -103,6 +103,9 @@
     });
   });
 
+  // Footer locations: phones show a short list, the button opens the rest.
+  $('[data-loc-more]')?.addEventListener('click', e => { e.currentTarget.closest('.footer__group').classList.add('is-open'); });
+
   // Marquee: duplicate the track once so translateX(-50%) loops seamlessly; speed ≈ 60 px/s as in the prototype.
   $$('[data-marquee]').forEach(track => {
     track.append(...[...track.children].map(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); return c; }));
