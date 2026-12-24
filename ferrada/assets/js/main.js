@@ -16,7 +16,7 @@
     setTimeout(() => { img.loading = 'eager'; img.src = img.src; }, n ? 4000 : 1000);
   };
   addEventListener('error', e => { if (e.target.tagName === 'IMG') broken(e.target); }, true);
-  addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.classList.contains('is-broken')) markBroken(e.target, false); }, true);
+  document.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.classList.contains('is-broken')) markBroken(e.target, false); }, true);
   $$('img').forEach(img => { if (img.complete && img.getAttribute('src') && !img.naturalWidth) broken(img); });
 
   // Header stays in place (sticky); the client did not want it to slide away on scroll.
