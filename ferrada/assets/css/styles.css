@@ -213,6 +213,7 @@ ul{margin:0;padding:0;list-style:none}
 .steps-card{position:relative;background:var(--primary);color:#fff;border-radius:var(--r-lg);overflow:hidden;min-height:836px;display:flex;flex-direction:column}
 .steps-card__space{height:340px;flex:none}
 .steps-card__result{position:absolute;left:70.48%;right:3.33%;top:56px;font-weight:500;font-size:var(--h3);line-height:1.1875;letter-spacing:-.01em}
+.steps-card__result .accent{color:#debd87}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);flex:1}
 .step{position:relative;padding:48px 40px 56px;display:flex;flex-direction:column;gap:32px}
 .step--1{background:var(--green-600);border-top-right-radius:12px}
