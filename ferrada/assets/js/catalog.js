@@ -144,13 +144,19 @@
       a.addEventListener('click', e => { e.preventDefault(); page = n; render(); form.scrollIntoView({ behavior: 'smooth' }); });
       return a;
     };
+    const arrow = (n, d, cls) => {
+      const a = link(n, '', cls);
+      a.setAttribute('aria-label', String(n));
+      a.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      return a;
+    };
     const items = [];
-    if (page > 1) items.push(link(page - 1, '‹', 'pager__prev'));
+    if (page > 1) items.push(arrow(page - 1, 'M15 6l-6 6 6 6', 'pager__prev'));
     for (let n = 1; n <= pages; n++) {
       if (n === 1 || n === pages || Math.abs(n - page) <= 2) items.push(link(n));
       else if (items.at(-1)?.tagName !== 'SPAN') { const s = document.createElement('span'); s.textContent = '…'; items.push(s); }
     }
-    if (page < pages) items.push(link(page + 1, '›', 'pager__next'));
+    if (page < pages) items.push(arrow(page + 1, 'M9 6l6 6-6 6', 'pager__next'));
     nav.replaceChildren(...items);
   };
 
